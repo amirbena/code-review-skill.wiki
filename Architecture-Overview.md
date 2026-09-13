@@ -19,7 +19,7 @@ local-code-review    github-pr-review
 
 | Location | Owns |
 |---|---|
-| [`shared/policies/`](https://github.com/amirbena/code-review-skill/tree/main/shared/policies) | portable review semantics used identically by both Skills — scope, severity, evidence, review-context, review-evidence, review-ownership, change-risk, repository-expansion, large-PR partitioning, stopping criteria, runtime-validation, parallel-review, and more |
+| [`shared/policies/`](https://github.com/amirbena/code-review-skill/tree/main/shared/policies) | portable review semantics used identically by both Skills — scope, severity, evidence, review-context, review-evidence, review-ownership, change-risk, repository-expansion, large-PR partitioning, stopping criteria, runtime-validation, parallel-review, specialist-depth composition and its domain-specific deepening capabilities, and more |
 | [`shared/templates/`](https://github.com/amirbena/code-review-skill/tree/main/shared/templates) | the canonical finding and review-summary shapes both Skills render |
 | [`skills/local-code-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/local-code-review) | local-Git-specific rules with no PR analogue |
 | [`skills/github-pr-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/github-pr-review) | GitHub-delivery rules with no local analogue |
@@ -32,6 +32,18 @@ decision tables. Reusable semantics live in `shared/policies/`;
 Skill-specific semantics live in that Skill's own `policies/`. See
 [`policies/skill-development-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/skill-development-policy.md),
 "Runbook Design."
+
+## Base reasoning plus evidence-driven specialist depth
+
+Base review reasoning (`review-scope.md`) runs unconditionally for every
+materially implicated dimension. Layered on top, `specialist-depth.md`
+owns the composition contract for when that base reasoning's own
+evidence justifies going further with one of the five implemented
+domain-specific deepening capabilities (Security, Distributed Systems,
+Database/Migration, Performance, Dependency/Supply-Chain) — and how 0..N
+of them compose into a single review rather than independent verdicts.
+See [[Specialist-Depth-Review]] for the full model; it is not a second
+scope model or a plugin architecture, and this page does not restate it.
 
 ## Separation of concerns
 

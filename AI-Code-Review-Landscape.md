@@ -128,6 +128,18 @@ repository "better":
 - **A portable fallback with no required external review service.**
   Qodo Merge's open-source self-hosting is the closest comparator among
   the seven; the rest are tied to their own hosted service.
+- **Evidence-driven specialist depth instead of a file-type router.**
+  This repository now composes base semantic review with 0..N
+  domain-specific deepening capabilities (Security, Distributed Systems,
+  Database/Migration, Performance, Dependency/Supply-Chain — see
+  [[Specialist-Depth-Review]]), activated by what the change's own
+  evidence shows, not by which file extension or path matched. This is
+  an architectural framing difference, not a claim of superior detection
+  accuracy: CodeRabbit's SAST-tool integration and Greptile's
+  full-codebase semantic graph (see "Context depth" above) pursue depth
+  through different mechanisms, and no head-to-head accuracy comparison
+  exists here — this is `Our interpretation` of a structural difference,
+  not an `Independent evidence` claim about output quality.
 
 ## Note: Amazon Q Developer is being discontinued
 

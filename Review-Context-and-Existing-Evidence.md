@@ -82,6 +82,17 @@ what's expected to be *safe*. See
 [`review-context.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-context.md),
 "Scope-boundary reasoning."
 
+## Requesting deeper focus in a named domain
+
+Review context may include an explicit ask for deeper focus in a named
+domain — "focus especially on database migration safety." That request
+may raise specialist depth in that domain immediately, but it is
+additive only: it can never narrow the base review's per-dimension
+obligation, suppress another materially implicated dimension, lower the
+evidence bar, or change severity/remediation semantics. Without an
+explicit ask, specialist-depth activation still proceeds from evidence
+alone. See [[Specialist-Depth-Review]].
+
 ## Boundaries
 
 - Read-only: resolving context or evidence never grants either Skill a

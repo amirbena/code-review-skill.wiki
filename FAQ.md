@@ -71,6 +71,17 @@ Yes — that's a deliberate design goal. Each Skill is a portable
 run on any compatible runtime (Claude Code, Codex, Cursor, OpenCode).
 See [[Packaging-and-Portability]].
 
+**Does it use a specialized reviewer for security, database, or
+performance?**
+Not a separate persona or a selectable mode. Base review always reasons
+about every materially implicated dimension; on top of that, when the
+evidence already gathered warrants it, one or more domain-specific
+deepening capabilities (Security, Distributed Systems,
+Database/Migration, Performance, Dependency/Supply-Chain) engage and
+compose into that same single review — never a separate verdict, and
+never triggered merely by file type or path. See
+[[Specialist-Depth-Review]].
+
 **How is this different from CodeRabbit / Copilot / Bugbot / etc.?**
 Those tools mostly compete on bug-finding quality inside a managed SaaS
 product. This repository's durable focus is the **governance

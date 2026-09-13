@@ -36,6 +36,7 @@ Not sure which one you need? See [[Choosing-a-Review-Skill]].
 
 - New to the project → [[Getting-Started]]
 - Want the mental model before diving into policy files → [[How-the-Review-Model-Works]] and [[Architecture-Overview]]
+- Want to know when a review goes deeper than its base pass → [[Specialist-Depth-Review]]
 - Using `local-code-review` → [[Local-Code-Review-Guide]]
 - Using `github-pr-review` → [[GitHub-PR-Review-Guide]]
 - Contributing to *this* repository → [[Development-Workflow]]
@@ -64,6 +65,7 @@ Full ownership map: [[Repository-Documentation-Map]].
 
 [[Getting-Started]] · [[Choosing-a-Review-Skill]] ·
 [[How-the-Review-Model-Works]] · [[Architecture-Overview]] ·
+[[Specialist-Depth-Review]] ·
 [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]] ·
 [[Review-Context-and-Existing-Evidence]] ·
 [[Severity-and-Decision-Model]] · [[Packaging-and-Portability]] ·

@@ -59,6 +59,11 @@ derived `REVIEW CLEAN` / `CHANGES REQUIRED` decision. Machine detail
 ahead of the human-facing review. Full shape:
 [`templates/local-review-report.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/templates/local-review-report.md).
 
+A finding that a domain-specific deepening capability contributed (for
+example database or performance deepening) may carry an optional
+capability label — a provenance annotation only, never a second severity
+scale or a separate verdict. See [[Specialist-Depth-Review]].
+
 ## What it never does
 
 - Never edits files, commits, pushes, rebases, or creates branches.

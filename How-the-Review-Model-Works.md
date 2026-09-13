@@ -75,6 +75,32 @@ Canonical detail for all four:
 (`change-risk-signals.md`, `repository-expansion.md`,
 `large-pr-partitioning.md`, `review-stopping-criteria.md`).
 
+## Base reasoning, then evidence-driven depth
+
+Every dimension "Semantic change-implication reasoning" identifies gets
+base-level reasoning, unconditionally — no risk domain is opt-in. On top
+of that, one further question is asked per materially implicated
+dimension: does the evidence already gathered justify going deeper with
+domain-specific reasoning?
+
+```text
+base semantic reasoning
+    ↓
+materially implicated concern
+    ↓
+evidence-driven specialist-depth decision
+    ↓
+0..N domain-specific deepening capabilities
+    ↓
+one unified review
+```
+
+That decision is evidence-driven — never a file-type, path, or framework
+router — and zero, one, or several capabilities may engage on the same
+review, composing into one review rather than separate verdicts. Full
+walkthrough, the implemented capabilities, and the benchmark that pins
+this contract: [[Specialist-Depth-Review]].
+
 ## From findings to a decision
 
 Once findings are finalized, the decision is derived **mechanically**,
