@@ -1,2 +1,71 @@
-Welcome to the code-review-skill wiki!
-Initializing wiki. Full content follows via git push.
+# code-review-skill Wiki
+
+**code-review-skill** provides two portable **Code Review Agent Skills**
+that share one review standard: one for local, not-yet-PR'd changes, one
+for an existing GitHub Pull Request. Each Skill is packaged as a
+standalone [Agent Skills](https://agentskills.io/specification) archive
+and runs on any compatible runtime (Claude Code, Codex, Cursor, OpenCode,
+…) — see the repository
+[README](https://github.com/amirbena/code-review-skill/blob/main/README.md).
+
+This Wiki is **explanatory and navigational only**. It summarizes and
+links to the canonical repository files; it never defines review
+behavior itself. Where anything here appears to disagree with a file in
+the repository, the repository file wins — see
+[[Repository-Documentation-Map]].
+
+## Who this is for
+
+- **Engineers** who want to review their own local changes before
+  opening a PR, or review someone else's open PR.
+- **Contributors** who want to understand the repository's own
+  development rules before opening a pull request against it.
+- **Evaluators** comparing this project's governance model against other
+  AI code-review products.
+
+## The two Skills, in one sentence each
+
+| Skill | Reviews | Delivers |
+|---|---|---|
+| [`local-code-review`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/SKILL.md) | your local Git delta — committed, staged, unstaged, untracked | one structured report back to the caller |
+| [`github-pr-review`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/SKILL.md) | an existing GitHub Pull Request | a report (passive), or inline comments + an Approve/Request Changes decision (active) |
+
+Not sure which one you need? See [[Choosing-a-Review-Skill]].
+
+## Where to start
+
+- New to the project → [[Getting-Started]]
+- Want the mental model before diving into policy files → [[How-the-Review-Model-Works]] and [[Architecture-Overview]]
+- Using `local-code-review` → [[Local-Code-Review-Guide]]
+- Using `github-pr-review` → [[GitHub-PR-Review-Guide]]
+- Contributing to *this* repository → [[Development-Workflow]]
+- "Where's the canonical source for X?" → [[Repository-Documentation-Map]]
+- Comparing against CodeRabbit, Qodo, Greptile, Copilot, Cursor, Amazon Q → [[AI-Code-Review-Landscape]]
+- Quick answers → [[FAQ]]
+
+## Where canonical rules actually live
+
+This Wiki never redefines behavior. The repository owns all normative
+content:
+
+- **Repository-development rules** (branching, PRs, merges, docs style):
+  [`AGENTS.md`](https://github.com/amirbena/code-review-skill/blob/main/AGENTS.md)
+  and [`policies/`](https://github.com/amirbena/code-review-skill/tree/main/policies)
+- **Shared review semantics** (scope, severity, evidence, context):
+  [`shared/policies/`](https://github.com/amirbena/code-review-skill/tree/main/shared/policies)
+- **Per-Skill behavior**: each Skill's own `SKILL.md`,
+  [`skills/local-code-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/local-code-review),
+  [`skills/github-pr-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/github-pr-review)
+- **Architecture**: [`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md)
+
+Full ownership map: [[Repository-Documentation-Map]].
+
+## All pages
+
+[[Getting-Started]] · [[Choosing-a-Review-Skill]] ·
+[[How-the-Review-Model-Works]] · [[Architecture-Overview]] ·
+[[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]] ·
+[[Review-Context-and-Existing-Evidence]] ·
+[[Severity-and-Decision-Model]] · [[Packaging-and-Portability]] ·
+[[AI-Code-Review-Landscape]] · [[Development-Workflow]] · [[FAQ]] ·
+[[Repository-Documentation-Map]]
