@@ -96,6 +96,14 @@ target. See
   is adding its own single status as a required check.
 - Maximum positive action is **Approve**.
 
+## Related feature pages
+
+At-a-glance pages for capabilities this Skill supports:
+[[Feature-Runtime-Validation-Evidence]] ·
+[[Feature-Requirement-Coverage]] · [[Feature-Delta-Re-Review]] ·
+[[Feature-GitHub-Publication-and-Authorization]] ·
+[[Feature-Human-Style-Review-Output]]. Full catalog: [[Feature-Pages]].
+
 ## Full contract
 
 [`SKILL.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/SKILL.md)

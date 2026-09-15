@@ -39,6 +39,9 @@ Not sure which one you need? See [[Choosing-a-Review-Skill]].
 - Want to know when a review goes deeper than its base pass → [[Specialist-Depth-Review]]
 - Using `local-code-review` → [[Local-Code-Review-Guide]]
 - Using `github-pr-review` → [[GitHub-PR-Review-Guide]]
+- Want a per-feature at-a-glance page (runtime validation, requirement
+  coverage, delta re-review, GitHub publication, human-style output, …) →
+  [[Feature-Pages]]
 - Contributing to *this* repository → [[Development-Workflow]]
 - "Where's the canonical source for X?" → [[Repository-Documentation-Map]]
 - Comparing against CodeRabbit, Qodo, Greptile, Copilot, Cursor, Amazon Q → [[AI-Code-Review-Landscape]]
@@ -67,7 +70,7 @@ Full ownership map: [[Repository-Documentation-Map]].
 [[How-the-Review-Model-Works]] · [[Architecture-Overview]] ·
 [[Specialist-Depth-Review]] ·
 [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]] ·
-[[Review-Context-and-Existing-Evidence]] ·
+[[Review-Context-and-Existing-Evidence]] · [[Feature-Pages]] ·
 [[Severity-and-Decision-Model]] · [[Packaging-and-Portability]] ·
 [[AI-Code-Review-Landscape]] · [[Development-Workflow]] · [[FAQ]] ·
 [[Repository-Documentation-Map]]

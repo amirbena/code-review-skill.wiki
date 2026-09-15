@@ -57,6 +57,11 @@ license to change the canonical file to match the Wiki.
   [`scripts/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/package-manifest.json).
 - **…understand a benchmark fixture or metric?** →
   [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md).
+- **…find a per-feature at-a-glance Wiki page for an optional/advanced
+  capability?** → [[Feature-Pages]], which mirrors
+  [`docs/features/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/README.md)
+  and states the same canonical/Wiki boundary as this page, applied to
+  the feature-page pattern specifically.
 
 ## What this Wiki is for
 

@@ -82,6 +82,13 @@ memory of prior reviews. See
 [`runbooks/local-review.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/runbooks/local-review.md)
 for the recommended (not enforced) discipline.
 
+## Related feature pages
+
+At-a-glance pages for capabilities this Skill supports:
+[[Feature-Runtime-Validation-Evidence]] ·
+[[Feature-Requirement-Coverage]] ·
+[[Feature-Human-Style-Review-Output]]. Full catalog: [[Feature-Pages]].
+
 ## Full contract
 
 [`SKILL.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/SKILL.md)
