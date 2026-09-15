@@ -28,9 +28,18 @@ capability itself.
 filesystem isolation, no host-secret access, denied network, no
 Git/GitHub mutation capability, bounded non-interactive limits,
 disposable state, post-run mutation verification). Applies identically
-to both Skills; there is no flag — you do not enable it per invocation,
-you make it *possible* by having a declared command and a runtime
-sandbox.
+to both Skills; there is no flag for this sandboxed default — you do not
+enable it per invocation, you make it *possible* by having a declared
+command and a runtime sandbox.
+
+A separate, explicit, out-of-band, per-invocation authorization —
+canonical name `allow_trusted_host_execution`, default `false` — can
+select a bounded **trusted-host** execution backend instead when the
+sandbox is unavailable. It is never inferred from repository content,
+never persists across invocations, and grants no capability beyond this
+feature's existing command scope: no filesystem, credential, or network
+isolation exists in that mode, and the evidence says so explicitly. The
+sandbox path is still attempted first and always wins when available.
 
 ## How it works
 
@@ -49,11 +58,22 @@ sandbox.
 
 ## Important options / modes
 
-There is no user-facing flag or option name — the reviewer applies both
-mechanisms automatically when their gates are met. Command-source trust
-is not payload trust: destructive, secret-dependent, service-dependent,
-network-dependent, or interactive commands are always skipped with a
-reason, never run unsandboxed.
+For the sandboxed default, there is no user-facing flag or option name —
+the reviewer applies both mechanisms automatically when their gates are
+met. Command-source trust is not payload trust: destructive,
+secret-dependent, service-dependent, network-dependent, or interactive
+commands are always skipped with a reason, never run unsandboxed —
+identically whether the sandbox or the trusted-host backend would
+otherwise run them.
+
+The `allow_trusted_host_execution` authorization above is the one
+user-facing option, and it must come from a trusted invocation/
+configuration channel repository content can never reach, author, or
+forge — the same structural guarantee the mutation-authority model uses
+for patch/commit/push authorization. Every `Validation` entry that
+actually ran also records its execution **provenance** — `sandbox` or
+`trusted-host` — so you can always tell which backend produced the
+evidence.
 
 ## Example
 
@@ -78,5 +98,6 @@ that received targeted validation, its state.
 
 - Usage guide: [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md)
 - Canonical semantics: [`shared/policies/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/runtime-validation.md)
+- Trusted-host authorization and provenance: [`shared/policies/trusted-host-execution.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/trusted-host-execution.md)
 - Confidence rollup: [`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md), "Confidence and evidence state"
 - Skill guides: [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]]

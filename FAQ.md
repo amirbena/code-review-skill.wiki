@@ -41,7 +41,11 @@ protection rules.
 No — not even in `github-pr-review`'s optional repository-backed
 checkout mode. Cloning PR code is not permission to execute it. Optional
 runtime-validation evidence uses a repository-declared command under a
-verified isolation boundary, and is bounded — see
+verified isolation boundary, and is bounded. When that isolation boundary
+is unavailable, it stays `unavailable` by default; a user can explicitly,
+out-of-band, and per-invocation authorize a bounded trusted-host
+execution path instead, with no sandbox guarantees and clearly-labeled
+evidence — see
 [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md).
 
 **What happens if I give it a Jira ticket it can't reach?**
