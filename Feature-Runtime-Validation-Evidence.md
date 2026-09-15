@@ -70,9 +70,17 @@ The `allow_trusted_host_execution` authorization above is the one
 user-facing option, and it must come from a trusted invocation/
 configuration channel repository content can never reach, author, or
 forge — the same structural guarantee the mutation-authority model uses
-for patch/commit/push authorization. Every `Validation` entry that
-actually ran also records its execution **provenance** — `sandbox` or
-`trusted-host` — so you can always tell which backend produced the
+for patch/commit/push authorization. You can supply it structurally, or
+simply say so — "run validation on my machine if sandbox isn't
+available," "you can use my local machine for runtime validation," "I
+authorize trusted-host execution for this review" all resolve to the
+exact same authorization, against a small closed phrasing vocabulary.
+Ambiguous wording never authorizes it, and an explicit denial — "sandbox
+only," "don't run locally," "do not use trusted-host execution" — forces
+`unavailable` even when the sandbox is unavailable. Both Skills resolve
+this identically; there is no per-Skill variant. Every `Validation` entry
+that actually ran also records its execution **provenance** — `sandbox`
+or `trusted-host` — so you can always tell which backend produced the
 evidence.
 
 ## Example
@@ -98,6 +106,6 @@ that received targeted validation, its state.
 
 - Usage guide: [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md)
 - Canonical semantics: [`shared/policies/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/runtime-validation.md)
-- Trusted-host authorization and provenance: [`shared/policies/trusted-host-execution.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/trusted-host-execution.md)
+- Trusted-host authorization and provenance: [`shared/policies/trusted-host-execution.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/trusted-host-execution.md), "Natural-language authorization phrasings" for the exact closed vocabulary
 - Confidence rollup: [`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md), "Confidence and evidence state"
 - Skill guides: [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]]
