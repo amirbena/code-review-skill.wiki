@@ -101,6 +101,72 @@ review, composing into one review rather than separate verdicts. Full
 walkthrough, the implemented capabilities, and the benchmark that pins
 this contract: [[Specialist-Depth-Review]].
 
+## From an observation to a candidate to a finding
+
+"Produce candidate findings" above is not one step — a suspicious
+observation still has to earn its way to a severity-bearing finding
+before the mechanical decision derivation ever sees it. Canonical:
+[`docs/candidate-finding-validation/candidate-finding-validation-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/candidate-finding-validation/candidate-finding-validation-model.md)
+(this page only summarizes it).
+
+```text
+observation → candidate claim → validated finding → severity
+```
+
+- **Observation ≠ finding.** Noticing an unusual shape — a branch
+  difference, a missing check, a differently-handled field — is not
+  itself evidence of a defect. It only becomes a candidate claim once the
+  reviewer can state what specifically differs from what should hold, and
+  why.
+- **Semantic-role validation.** When a candidate's own reasoning compares
+  two usages of the same field, function, or path, it must first
+  establish they serve the *same* responsibility. The same primitive
+  handled differently in two places is evidence of a difference, not
+  automatically evidence of a defect — a standalone technical-invariant
+  violation with no such comparison skips this gate entirely.
+- **Evidence/contract grounding.** Every candidate names the contract,
+  invariant, or expected behavior it violates, from a source hierarchy
+  running from explicit requirements down to reviewer inference alone.
+  **A technically-grounded blocking finding never needs a Jira
+  reference** — a TOCTOU race, a broken atomicity guarantee, or a
+  security-boundary bypass stands on its own technical merit.
+- **Causal validation and regression-proof discipline.** A candidate must
+  show `reviewed change → changed assumption → concrete failure
+  condition → observable incorrect result`, not just "these paths are
+  inconsistent." A regression claim additionally needs evidence of the
+  prior behavior, the change, the failure scenario, and the causal link
+  between them — absent that, it is never presented as a proven
+  regression.
+- **Disconfirmation pass.** Before a blocking candidate is accepted, the
+  reviewer actively tries to invalidate it against the bounded review
+  context already gathered. The candidate either survives, is dropped,
+  is downgraded, or is reclassified — this is a genuine attempt to
+  falsify the candidate, not a restatement of its own supporting
+  evidence.
+- **Finding validity and blocking-justification validity are separate
+  questions.** A candidate that clears every evidence gate but whose
+  impact doesn't clear the P0/P1 bar is **kept**, not discarded and not
+  silently reclassified as ambiguity or a coverage gap — it is reported
+  at whatever classification the evidence actually earned, typically at
+  P2. Requirement ambiguity, test-coverage gaps, and maintainability
+  concerns are never silently promoted to correctness defects, and a
+  correctness defect is never silently downgraded to one of them merely
+  because its impact was modest.
+
+Four short examples:
+
+| Case | Outcome |
+|---|---|
+| A field is strictly validated in an API controller but read unvalidated in an internal batch-report job. | Not a candidate — the two usages serve different responsibilities (input-boundary check vs. reporting on already-validated data), so the divergence isn't evidence of a defect. |
+| A read-then-write balance debit has no lock or concurrency check between the read and the write. | A valid, technically-grounded P1 with **no Jira reference** — a TOCTOU race is a technical-invariant violation that stands on its own. |
+| The same TOCTOU shape shows up in a rarely-invoked internal debug endpoint, on a display-only counter with no downstream consequence. | Still reported as a proven correctness defect — classification never consults impact — but downgraded to P2 because material impact doesn't clear the blocking bar. |
+| A reviewer suspects a changed default "used to be" `false`, but no test, changelog, or prior code shows what the previous value actually was. | Not presented as a proven regression. Reported instead on whatever the causal chain does establish, at the classification that evidence actually supports. |
+
+This validation happens before a finding is labeled and before severity
+is derived — it changes nothing about how findings are labeled or how
+P0/P1/P2 are derived (see "From findings to a decision" below), and none
+of its intermediate reasoning steps are exposed in a rendered finding.
+
 ## From findings to a decision
 
 Once findings are finalized, the decision is derived **mechanically**,
