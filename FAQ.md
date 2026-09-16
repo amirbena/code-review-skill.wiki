@@ -48,6 +48,14 @@ execution path instead, with no sandbox guarantees and clearly-labeled
 evidence — see
 [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md).
 
+**How can I tell whether runtime validation actually ran, and where?**
+Check the report's `Validation` section. Each entry shows `executed`,
+`failed`, `skipped`, or `unavailable` with a reason, and every
+`executed`/`failed` entry also carries **provenance** — `sandbox` or
+`trusted-host` — telling you which backend produced it. If you don't see
+the section, or every entry is `skipped`/`unavailable`, nothing ran on
+any machine. See [[Feature-Runtime-Validation-Evidence]].
+
 **What happens if I give it a Jira ticket it can't reach?**
 It stops that Jira-scoped path with an explicit `JIRA CONTEXT
 UNRESOLVED` — it never infers the ticket's content from the key, branch
