@@ -49,6 +49,11 @@ Missing optional context (a ticket, an ADR, a PR reference) never fails
 or degrades either review — see
 [[Review-Context-and-Existing-Evidence]].
 
+If you asked either Skill to run the repository's own tests/lint as
+evidence, check the report's `Validation` section to see whether it
+actually ran and on which backend (`sandbox` or `trusted-host`) — see
+[[Feature-Runtime-Validation-Evidence]].
+
 ## Where to go next
 
 - Full per-Skill onboarding: each Skill's own README —

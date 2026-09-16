@@ -64,6 +64,12 @@ example database or performance deepening) may carry an optional
 capability label — a provenance annotation only, never a second severity
 scale or a separate verdict. See [[Specialist-Depth-Review]].
 
+When the review considers running a repository-declared test/lint
+command, check the `Validation` section for whether it actually
+`executed`/`failed`/`skipped`/`unavailable`, and its `sandbox` or
+`trusted-host` provenance if it ran — see
+[[Feature-Runtime-Validation-Evidence]].
+
 ## What it never does
 
 - Never edits files, commits, pushes, rebases, or creates branches.

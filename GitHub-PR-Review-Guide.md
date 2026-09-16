@@ -86,11 +86,24 @@ lower stack is read-only Repository Context, never an additional review
 target. See
 [`policies/stacked-pr-review.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/policies/stacked-pr-review.md).
 
+## Checking runtime-validation evidence
+
+Repository-backed checkout mode itself never executes anything — cloning
+PR code is not permission to run it. Separately, an optional
+runtime-validation capability may run one repository-declared test/lint
+command (or a targeted per-finding reproduction) inside a verified
+isolation boundary. Check the report's `Validation` section for whether
+it `executed`/`failed`/`skipped`/`unavailable`, and its `sandbox` or
+`trusted-host` provenance if it ran — see
+[[Feature-Runtime-Validation-Evidence]].
+
 ## What it never does
 
 - Never merges, deletes branches, or edits implementation files.
 - Never runs the target repository's own tests, linters, build, or hooks
-  — even in repository-backed checkout mode.
+  as part of repository-backed checkout mode itself — see "Checking
+  runtime-validation evidence" above for the separate, optional
+  capability that can.
 - Never changes approval-count rules, stale-review settings, or bypass
   actors on branch protection; its only opt-in branch-protection action
   is adding its own single status as a required check.
