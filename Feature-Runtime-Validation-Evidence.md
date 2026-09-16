@@ -100,12 +100,43 @@ that actually ran also records its execution **provenance** — `sandbox`
 or `trusted-host` — so you can always tell which backend produced the
 evidence.
 
-## Example
+## Example invocations
+
+There is no required phrasing — this capability applies automatically
+whenever its gates in "When it applies" above are met, whether or not you
+mention it. These realistic variations all ask for the same underlying
+behavior and resolve to the identical execution condition; only the
+wording differs:
 
 ```text
 review my local changes; run the repository's declared lint/test check
 if the runtime can isolate it
+
+review this PR and run the repo's declared checks if you can isolate
+them safely
+
+review my changes and validate them against the repository's own
+test/lint workflow
+
+review + run local verification against the repo's declared checks
+
+run the declared tests as part of the review, but only if isolation is
+available
+
+please check this against the repo's own checks if you can run them
+safely
 ```
+
+Whichever of these you use — or a plain "review my local changes" with
+no mention of validation at all — the reviewer evaluates the same two
+things: a trustworthy declared command, and a runtime that can establish
+and verify the isolation boundary from "When it applies" above. Wording
+never substitutes for isolation the runtime does not have: when either
+condition is missing, the outcome is `unavailable`, exactly as if nothing
+had been asked. None of these phrasings is the separate
+`allow_trusted_host_execution` authorization above — that option has its
+own distinct, closed phrasing vocabulary and changes the execution
+backend, not whether you asked for validation.
 
 The `Validation` section of the report then states the outcome
 (`executed`, `failed`, `skipped`, or `unavailable`) and, for any finding
