@@ -167,6 +167,21 @@ is derived — it changes nothing about how findings are labeled or how
 P0/P1/P2 are derived (see "From findings to a decision" below), and none
 of its intermediate reasoning steps are exposed in a rendered finding.
 
+### Where a validated finding is anchored
+
+A validated finding is reported at its causal, root-defect location when
+that location can be established — which is not always where the
+symptom was first noticed. When one shared defect (a validator, helper,
+query, config value, contract, or invariant) is what actually propagates
+to several call paths or sites, that is one finding at the shared cause,
+not one near-duplicate finding per symptom. Every known manifestation
+site is still represented, in an **affected locations** list on that
+finding — nothing is silently dropped. This consolidation only applies
+once the shared cause is positively established; sites that merely rhyme
+or share a theme, without a demonstrated common cause, are reported as
+separate findings rather than over-merged. Canonical:
+[`shared/policies/root-cause-consolidation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/root-cause-consolidation.md).
+
 ## From findings to a decision
 
 Once findings are finalized, the decision is derived **mechanically**,

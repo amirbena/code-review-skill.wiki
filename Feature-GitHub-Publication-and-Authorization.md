@@ -47,7 +47,11 @@ comments + event); an optional machine-readable status/check for the
 reviewed SHA, when requested, publishes *before* that submission —
 nothing review-owned is published after it. A blocking status may be
 published even by a self-review; a `success` status needs the same
-`ACTIVE` + independence guarantees as `APPROVE`.
+`ACTIVE` + independence guarantees as `APPROVE`. Immediately before that
+submission, a read-only check re-verifies the `APPROVE`/`REQUEST_CHANGES`
+event about to go out still matches the mechanically-derived decision —
+see [[Severity-and-Decision-Model]] — and withholds submission on a
+mismatch rather than publishing it.
 
 ## Important options / modes
 

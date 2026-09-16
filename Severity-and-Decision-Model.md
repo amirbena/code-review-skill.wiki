@@ -34,6 +34,20 @@ This derivation runs exactly once, after the finding set is finalized,
 and produces exactly one decision value everywhere it's rendered — a
 report never shows a provisional decision later "corrected."
 
+## The verdict is checked again before it's ever shown
+
+Deriving the decision once is not the last safeguard. Immediately before
+that decision is rendered into a report, or — in `github-pr-review`
+`ACTIVE` mode — submitted as a GitHub review event, a separate read-only
+comparator checks that the signal about to go out still matches the
+mechanically-derived decision above. It never derives a second decision
+of its own and never overrides, corrects, or "fixes up" the one already
+derived — it only compares. If it finds a mismatch, the inconsistent
+render or submission is withheld, and an internal-consistency failure is
+reported in its place, rather than letting a wrong verdict reach the
+reader. Canonical:
+[`shared/policies/verdict-consistency.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/verdict-consistency.md).
+
 ## Repository conventions don't set severity
 
 A target repository's own instructions (`AGENTS.md`, `CLAUDE.md`, or

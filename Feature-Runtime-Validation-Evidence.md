@@ -54,7 +54,24 @@ sandbox path is still attempted first and always wins when available.
   `attempted-inconclusive`. A reproduction that disproves the suspicion
   raises no finding.
 - Both states roll up into the finding's single **confidence** field,
-  shown only when it is not the default `credible`.
+  alongside the separate contextual-evidence provenance from
+  [[Review-Context-and-Existing-Evidence]] — so `confidence` reflects
+  *both* what a runtime run established and what the supplied context
+  established, not runtime validation alone. It is a closed, fixed
+  vocabulary, shown only when it is not the default `credible`:
+
+  | Value | What it tells you |
+  | --- | --- |
+  | `confirmed` | The defect is not in doubt — a runtime reproduction confirmed it, or the code/context evidence directly demonstrates it. |
+  | `credible` (default) | A plausible failure mode is backed by concrete evidence, but not directly demonstrated. Every reported finding is at least this. |
+  | `runtime-validation-unavailable` | A targeted runtime check was attempted on this finding but couldn't conclude. |
+  | `external-contract-unvalidated` | The finding is credible on the code in view, but turns on an external contract the review couldn't inspect. |
+  | `insufficient-context` | A specific, material piece of caller-supplied context needed to fully characterize the finding was missing. |
+
+  `confidence` is metadata over a finding, never a second severity scale
+  or a second decision path: it never changes a finding's identity,
+  severity, or the mechanical decision derived from it. Canonical:
+  [`docs/finding-confidence/finding-confidence-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/finding-confidence/finding-confidence-model.md).
 
 ## Important options / modes
 
@@ -107,5 +124,5 @@ that received targeted validation, its state.
 - Usage guide: [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md)
 - Canonical semantics: [`shared/policies/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/runtime-validation.md)
 - Trusted-host authorization and provenance: [`shared/policies/trusted-host-execution.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/trusted-host-execution.md), "Natural-language authorization phrasings" for the exact closed vocabulary
-- Confidence rollup: [`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md), "Confidence and evidence state"
+- Confidence model: [`docs/finding-confidence/finding-confidence-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/finding-confidence/finding-confidence-model.md); packaged field: [`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md), "Confidence and evidence state"
 - Skill guides: [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]]
