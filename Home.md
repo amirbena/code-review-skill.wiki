@@ -66,17 +66,6 @@ content:
 
 Full ownership map: [[Repository-Documentation-Map]].
 
-## All pages
-
-[[Getting-Started]] · [[Choosing-a-Review-Skill]] ·
-[[How-the-Review-Model-Works]] · [[Architecture-Overview]] ·
-[[Specialist-Depth-Review]] ·
-[[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]] ·
-[[Review-Context-and-Existing-Evidence]] · [[Feature-Pages]] ·
-[[Severity-and-Decision-Model]] · [[Packaging-and-Portability]] ·
-[[AI-Code-Review-Landscape]] · [[Development-Workflow]] ·
-[[Benchmark-Testing]] · [[FAQ]] · [[Repository-Documentation-Map]]
-
 ---
 
 ## Wiki Page Map
