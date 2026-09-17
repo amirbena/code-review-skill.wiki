@@ -69,3 +69,32 @@ specific to a local working tree.
 
 Full side-by-side capability matrix:
 [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md) §9.
+
+---
+
+## Wiki Page Map
+
+| Page | What it covers |
+|---|---|
+| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
+| [[Getting-Started]] | First steps to package and run either Skill. |
+| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
+| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
+| [[Architecture-Overview]] | Component-level map of how the repository's pieces fit together. |
+| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
+| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
+| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
+| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
+| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
+| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
+| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
+| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
+| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
+| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
+| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
+| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
+| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
+| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
+| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
+| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project against other AI code-review products. |
+| [[FAQ]] | Short, practical answers to common questions. |
