@@ -43,6 +43,8 @@ Not sure which one you need? See [[Choosing-a-Review-Skill]].
   coverage, delta re-review, GitHub publication, human-style output, …) →
   [[Feature-Pages]]
 - Contributing to *this* repository → [[Development-Workflow]]
+- Understanding this repository's own review-quality benchmark and its
+  PR-time selection/gating pipeline → [[Benchmark-Testing]]
 - "Where's the canonical source for X?" → [[Repository-Documentation-Map]]
 - Comparing against CodeRabbit, Qodo, Greptile, Copilot, Cursor, Amazon Q → [[AI-Code-Review-Landscape]]
 - Quick answers → [[FAQ]]
@@ -72,5 +74,5 @@ Full ownership map: [[Repository-Documentation-Map]].
 [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]] ·
 [[Review-Context-and-Existing-Evidence]] · [[Feature-Pages]] ·
 [[Severity-and-Decision-Model]] · [[Packaging-and-Portability]] ·
-[[AI-Code-Review-Landscape]] · [[Development-Workflow]] · [[FAQ]] ·
-[[Repository-Documentation-Map]]
+[[AI-Code-Review-Landscape]] · [[Development-Workflow]] ·
+[[Benchmark-Testing]] · [[FAQ]] · [[Repository-Documentation-Map]]

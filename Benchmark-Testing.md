@@ -1,0 +1,111 @@
+# Benchmark Testing
+
+A contributor-oriented orientation page for **this repository's own**
+review-quality benchmark and its new PR-time selection/gating pipeline —
+not a user-facing capability of either Skill. Every rule here is owned by
+[`docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md)
+and [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark) —
+this page links out rather than restating them, per the same
+canonical/Wiki boundary [[Feature-Pages]] states for feature pages.
+
+## Why it exists
+
+Three things used to be true independently: a fixed benchmark corpus
+existed ([`docs/benchmark/corpus/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark/corpus)),
+deterministic match/quality metrics existed
+([`match-criteria.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/match-criteria.md),
+[`missed-and-incorrect-findings.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/missed-and-incorrect-findings.md),
+[`severity-accuracy.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/severity-accuracy.md),
+[`duplicate-noise.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/duplicate-noise.md)),
+but nothing decided *which* corpus cases a given PR should actually run
+against, or *where* real behavioral execution runs at all. The new
+pipeline (epic
+[#329](https://github.com/amirbena/code-review-skill/issues/329)) closes
+that gap: a bounded, deterministic, explainable PR-time selection signal,
+plus a maintainer-controlled nightly full-corpus loop, replacing the
+retired ad hoc PR-level classifier check.
+
+## What it does
+
+- **Classifies** each PR diff and each corpus case into one small, closed,
+  alias-free taxonomy, then narrows candidates through a precomputed
+  inverted index — [`taxonomy.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/taxonomy.md)
+  ([#333](https://github.com/amirbena/code-review-skill/issues/333)).
+- **Selects a bounded Top-K** of the narrowed candidates by a deterministic,
+  weighted Case Relevance Score, requiring a **60% Selection Coverage**
+  threshold and surfacing an explicit, non-silent `insufficient-coverage`
+  outcome instead of a silent green check —
+  [`selection.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/selection.md)
+  ([#334](https://github.com/amirbena/code-review-skill/issues/334)).
+- **Shadow-validates** the selector against broader nightly evidence
+  (case-level miss rate, redundancy rate) before anyone trusts it —
+  [`shadow-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/shadow-validation.md)
+  ([#335](https://github.com/amirbena/code-review-skill/issues/335)).
+- **Runs a nightly full-corpus loop** on a maintainer-controlled Claude
+  Cloud Routine and manages drift as a deduplicated GitHub issue lifecycle
+  — [`nightly-history-and-baseline.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/nightly-history-and-baseline.md),
+  [`drift-detection-and-regression-lifecycle.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/drift-detection-and-regression-lifecycle.md)
+  ([#338](https://github.com/amirbena/code-review-skill/issues/338),
+  [#339](https://github.com/amirbena/code-review-skill/issues/339)).
+- **Retired** the original, less-precise `benchmark_ci_classifier.py`
+  PR-level GitHub Actions check as a redundant third path
+  ([#420](https://github.com/amirbena/code-review-skill/issues/420)) —
+  there is no independent Actions benchmark execution path left.
+
+## When it applies
+
+Informational, not a merge gate. This is deliberate and load-bearing, not
+an interim state: the pipeline runs on every applicable PR and on a
+nightly schedule, but never blocks a normal contributor PR or merge.
+Real behavioral execution only ever happens through a maintainer-
+controlled runtime (Claude Cloud Routines) — never automatically from
+contributor PR automation. A future required, fail-closed gate would need
+a separately-decided, currently-not-pursued automatic/repository-triggered
+runtime class; it is not this architecture's current direction. Full
+rule: [`runtime-execution-contract.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/runtime-execution-contract.md)
+§2.2/§4.3.
+
+## How it fits together
+
+```text
+PR diff
+  → classify into canonical taxonomy        (#333)
+  → look up candidates via inverted index   (#333)
+  → deterministic bounded Top-K selection   (#334)
+  → require >= 60% weighted coverage        (#334)
+  → (optional, maintainer-controlled) real execution against a
+    qualifying Class 2 runtime — never a contributor/merge prerequisite
+```
+
+The nightly branch (`#338` → `#339`) runs in parallel and only rejoins
+this chain at `#335`'s shadow-validation, which needs both the PR-time
+selector's output and the nightly branch's classified regression history
+as its evidence source. The full nine-issue dependency order, the layer
+ownership table, and the two-execution-class runtime contract (Class
+1 automatic/untrusted — currently unprovisioned and not pursued further;
+Class 2 maintainer-controlled — the only one in active use) are canonical
+in
+[`benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md).
+
+## Where the code lives
+
+| Concern | Script |
+|---|---|
+| Taxonomy classification + inverted index build | [`scripts/benchmark/classify_pr_diff.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/classify_pr_diff.py), [`scripts/benchmark/build_benchmark_index.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/build_benchmark_index.py) |
+| Top-K selection | [`scripts/benchmark/select_benchmark_cases.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/select_benchmark_cases.py) |
+| Shadow-validation | [`scripts/benchmark/shadow_validate.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/shadow_validate.py) |
+| Nightly history + drift lifecycle | [`scripts/benchmark/benchmark_history.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/benchmark_history.py), [`scripts/benchmark/benchmark_drift.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/benchmark_drift.py) |
+| Cloud Routine entrypoint | [`scripts/benchmark/run_benchmark_routine.py`](https://github.com/amirbena/code-review-skill/blob/main/scripts/benchmark/run_benchmark_routine.py) |
+
+## Related pages
+
+- [[Development-Workflow]] — general repository-development entrypoint.
+- [[Repository-Documentation-Map]] — where every kind of canonical
+  content lives, including `docs/benchmark/`.
+- [[Architecture-Overview]] — the Skills' own review architecture, a
+  separate concern from this repository-development measurement tree.
+
+## Canonical references
+
+- [`docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md) — the cross-component DAG, layer ownership, and runtime contract.
+- [`docs/benchmark/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md) — the full benchmark document map.

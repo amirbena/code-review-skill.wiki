@@ -57,6 +57,9 @@ license to change the canonical file to match the Wiki.
   [`scripts/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/package-manifest.json).
 - **…understand a benchmark fixture or metric?** →
   [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md).
+- **…understand the PR-time benchmark selection/gating pipeline or the
+  nightly drift loop?** → [[Benchmark-Testing]], which mirrors
+  [`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture).
 - **…find a per-feature at-a-glance Wiki page for an optional/advanced
   capability?** → [[Feature-Pages]], which mirrors
   [`docs/features/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/README.md)
