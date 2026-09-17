@@ -22,8 +22,12 @@ against, or *where* real behavioral execution runs at all. The new
 pipeline (epic
 [#329](https://github.com/amirbena/code-review-skill/issues/329)) closes
 that gap: a bounded, deterministic, explainable PR-time selection signal,
-plus a maintainer-controlled nightly full-corpus loop, replacing the
-retired ad hoc PR-level classifier check.
+plus two maintainer-controlled scheduled Cloud Routine lanes — a
+**sentinel** loop (the 4 permanent canonical cases, every 3 days) and a
+**comprehensive** loop (every `benchmark-case/v2` fixture in the corpus
+tree, weekly) — each with its own independently-keyed baseline
+([#431](https://github.com/amirbena/code-review-skill/issues/431)),
+replacing the retired ad hoc PR-level classifier check.
 
 ## What it does
 
@@ -41,12 +45,16 @@ retired ad hoc PR-level classifier check.
   (case-level miss rate, redundancy rate) before anyone trusts it —
   [`shadow-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/shadow-validation.md)
   ([#335](https://github.com/amirbena/code-review-skill/issues/335)).
-- **Runs a nightly full-corpus loop** on a maintainer-controlled Claude
-  Cloud Routine and manages drift as a deduplicated GitHub issue lifecycle
-  — [`nightly-history-and-baseline.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/nightly-history-and-baseline.md),
+- **Runs two scheduled lanes** on maintainer-controlled Claude Cloud
+  Routines — sentinel (the 4 fixed canonical cases, every 3 days) and
+  comprehensive (every `benchmark-case/v2` fixture in the corpus tree,
+  derived programmatically, weekly) — each independently baselined, and
+  manages drift per lane as a deduplicated GitHub issue lifecycle —
+  [`nightly-history-and-baseline.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/nightly-history-and-baseline.md),
   [`drift-detection-and-regression-lifecycle.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/drift-detection-and-regression-lifecycle.md)
   ([#338](https://github.com/amirbena/code-review-skill/issues/338),
-  [#339](https://github.com/amirbena/code-review-skill/issues/339)).
+  [#339](https://github.com/amirbena/code-review-skill/issues/339),
+  [#431](https://github.com/amirbena/code-review-skill/issues/431)).
 - **Retired** the original, less-precise `benchmark_ci_classifier.py`
   PR-level GitHub Actions check as a redundant third path
   ([#420](https://github.com/amirbena/code-review-skill/issues/420)) —
@@ -55,8 +63,12 @@ retired ad hoc PR-level classifier check.
 ## When it applies
 
 Informational, not a merge gate. This is deliberate and load-bearing, not
-an interim state: the pipeline runs on every applicable PR and on a
-nightly schedule, but never blocks a normal contributor PR or merge.
+an interim state: the pipeline runs on every applicable PR, and on two
+independent Cloud Routine schedules (sentinel every 3 days, comprehensive
+weekly, both targeting a 01:00 Israel-local start / 04:00 max-completion
+window that the Cloud Routine's own scheduling configuration owns — never
+repository runtime logic), but never blocks a normal contributor PR or
+merge.
 Real behavioral execution only ever happens through a maintainer-
 controlled runtime (Claude Cloud Routines) — never automatically from
 contributor PR automation. A future required, fail-closed gate would need
@@ -77,10 +89,12 @@ PR diff
     qualifying Class 2 runtime — never a contributor/merge prerequisite
 ```
 
-The nightly branch (`#338` → `#339`) runs in parallel and only rejoins
-this chain at `#335`'s shadow-validation, which needs both the PR-time
-selector's output and the nightly branch's classified regression history
-as its evidence source. The full nine-issue dependency order, the layer
+The scheduled branch (`#338`/`#431` → `#339`) — its sentinel and
+comprehensive lanes running independently, each with its own baseline —
+runs in parallel and only rejoins this chain at `#335`'s
+shadow-validation, which needs both the PR-time selector's output and
+the scheduled branch's classified regression history as its evidence
+source. The full nine-issue dependency order, the layer
 ownership table, and the two-execution-class runtime contract (Class
 1 automatic/untrusted — currently unprovisioned and not pursued further;
 Class 2 maintainer-controlled — the only one in active use) are canonical
