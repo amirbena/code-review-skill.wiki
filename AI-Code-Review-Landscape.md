@@ -12,6 +12,52 @@ that is the repository itself (cited by file path throughout), with
 [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md)
 as the permanent, narrative companion document.
 
+## Review-engine summary
+
+A 20–30-second scan of the review-engine dimensions detailed further down
+the page (§1–§11 below; the evidence-discipline dimension, §3, is split
+into two summary rows here — candidate-finding validation and evidence
+grounding — matching its two detailed subsections, §3 and §6). Cells are
+deliberately short and use a small, consistent vocabulary rather than a
+checkmark, because the underlying evidence differs in kind, not just in
+presence/absence — an **explicit contract** in this repository's own
+policy files, a **documented** vendor mechanism, a **vendor
+claim/benchmark** from marketing or a vendor-run study, and
+**`Not publicly specified`** are four different evidence strengths, not
+four ratings on one scale. Every cell links back to the full citation and
+quote in its numbered section further down; this table is a summary of
+that evidence, not a separate assessment. The scope, exclusions, labeling
+conventions, and architectural framing behind this table are explained in
+the sections immediately below it.
+
+| # | Dimension | `code-review-skill` | Cursor Bugbot | GitHub Copilot code review | CodeRabbit | Qodo Merge | Greptile |
+|---|---|---|---|---|---|---|---|
+| 1 | Review-target correctness (§1) | Explicit contract — resolved review base, fail-closed, P0 on mismatch (#134, shipped) | Documented behavior — diffs against default base branch | `Not publicly specified` (base-resolution mechanics) | Documented — incremental per-push scoping; base-mismatch detection unspecified | Documented — per-commit trigger; base-mismatch detection unspecified | `Not publicly specified` |
+| 2 | Context-aware reasoning (§2) | Explicit contract — bounded expansion (availability) + typed authoritative/informational evidence (reasoning quality), kept as two separate mechanisms | Documented mechanism — repo rule files + similar-code lookup | Documented mechanism — instruction files/memory; reasoning-quality claim is unverified marketing language | Documented mechanism — definition/reference map, commit-co-change mining | Documented mechanism — full-repo access, PR-history-derived rules | Documented mechanism — codebase graph (most explicit availability claim found) |
+| 3 | Candidate finding validation (§3) | Explicit contract — 6-gate observation→claim→evidence→causal-chain→disconfirmation pipeline, plus a closed 5-value `confidence` field | `Not publicly specified` | Not documented as a mechanism; hallucination risk disclosed instead | Documented — judge-model grounding + generated verification checks ("receipts") | Documented — parallel specialist agents + judge-agent confidence filter | Per-finding confidence score surfaced to reader; pre-publication filtering unspecified |
+| 4 | Evidence grounding (§6) | Explicit contract — findings attributable to code evidence, plus typed authoritative/informational provenance; informational sources cannot create findings | `Not publicly specified` | `Not publicly specified` | Vendor claim — reviews come with "receipts": reasoning plus linter/security-scanner/generated-check output | `Not publicly specified` | `Not publicly specified` |
+| 5 | Causal / root-cause reasoning (§4) | Explicit contract — causal-center derivation, shared-root-cause bar, "fail open toward separate findings" on weak evidence | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` |
+| 6 | Finding consolidation / duplicate handling (§4) | Explicit contract — required, exhaustive "affected locations" list on any consolidated finding | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | Documented, semantics differ — judge-agent removes duplicates across its own parallel agents' output, not single-defect multi-site consolidation | `Not publicly specified` |
+| 7 | Finding placement / locality (§5) | Explicit contract — fix/action location derived first; GitHub inline-commentability ranked last, never overrides it | Documented — comments at "exact location"; anchor-choice logic unspecified | `Not publicly specified` | Documented — comment "points at a specific span"; anchor-choice logic unspecified | Documented — file/line + fix suggestion; anchor-choice logic unspecified | Documented — inline comments at specific lines; anchor-choice logic unspecified |
+| 8 | Severity semantics (§7) | Explicit contract — P0/P1/P2 with defined entry criteria and an explicit blocking rule, decoupled from wording/tone | `Not publicly specified` (no taxonomy found) | `Not publicly specified` | `Not publicly specified` (informal labels only) | Documented, semantics differ — 1–5 effort score + security flag, no published taxonomy definition | Documented — published P0/P1/P2 taxonomy with stated meanings (own definitions, coincidental label overlap) |
+| 9 | Decision / verdict derivation (§8) | Explicit contract — deterministic P0/P1 tally, runs once, explicitly excludes wording/finding-count as inputs | Documented — merge-blocking is opt-in (default `neutral`) | Documented — comment-only by default, does not count toward required approvals | `Not publicly specified` | `Not publicly specified` | Documented — 0–5 aggregate PR score with defined meanings; whether it drives an actual merge gate is unspecified |
+| 10 | Re-review / revision-state handling (§9) | Explicit contract — deterministic SHA-based staged-delta fingerprint + separate per-finding validation state | Verified — incremental, reviews only commits since previous review | Documented — re-review is opt-in; vendor discloses a known duplicate-comment risk | Verified — incremental per-push scoping (most explicit default among competitors) | Documented — per-commit trigger updates the same comment; SHA-identity tracking unspecified | `Not publicly specified` beyond a UI-level re-trigger |
+| 11 | Uncertainty / fail-closed behavior (§10) | Explicit contract — a named fail-closed principle restated consistently across base-resolution, context-expansion, and runtime-validation policies | `Not publicly specified` | Not documented as a mitigation; hallucination risk disclosed instead | Documented filtering step (judge model drops ungrounded findings) — not stated as a named principle | Documented filtering step (judge agent drops low-confidence findings) — not stated as a named principle | Uncertainty surfaced via confidence score, not suppressed; further behavior `Not publicly specified` |
+| 12 | Behavioral evaluation / regression measurement (§11) | Deterministic contract tests (CI-enforced, spec-consistency only) + a defined benchmark corpus/metric contract; no public aggregate accuracy number located | Vendor claim — "resolution rate" methodology (52%→70%+ internal), no false-positive rate published | Vendor claim — "industry-standard and internal" benchmarks referenced, no numbers disclosed | Vendor-promoted third-party benchmark ("Martian"): F1 51.2%, precision 49.2%, recall 53.5% | Vendor benchmark (own methodology, public artifacts): F1 60.1%, highest recall among tools compared | Vendor benchmark (own methodology): 82% catch rate on a 50-bug/5-repo set |
+
+> **Interpretation note:** "Not publicly specified" means the reviewed
+> public material does not establish an explicit engine behavior or
+> contract; it does not mean the system lacks that behavior. Likewise, an
+> explicit contract does not by itself demonstrate superior behavioral
+> quality — see §11: no head-to-head accuracy comparison exists between
+> `code-review-skill` and any competitor on this page.
+
+Cursor Agent Review and Amazon Q Developer are intentionally left out of
+this table — neither had reasoning-level public documentation sufficient
+to research at this depth in this pass (see their own note near the end
+of the page); a row of nearly all `Not publicly specified` cells would
+not add scannable information.
+
 ## What this page compares, and what it deliberately excludes
 
 The question this page asks is **"how does each engine reason about and
@@ -138,46 +184,6 @@ This is a conceptual model verified against the current repository, not
 a literal execution trace — each stage is a distinct owning policy file,
 and the same finding set flows through all of them before a decision is
 rendered.
-
-## Review-engine summary
-
-A 20–30-second scan of the eleven dimensions detailed below. Cells are
-deliberately short and use a small, consistent vocabulary rather than a
-checkmark, because the underlying evidence differs in kind, not just in
-presence/absence — an **explicit contract** in this repository's own
-policy files, a **documented** vendor mechanism, a **vendor
-claim/benchmark** from marketing or a vendor-run study, and
-**`Not publicly specified`** are four different evidence strengths, not
-four ratings on one scale. Every cell links back to the full citation and
-quote in its numbered section below (§1–§11); this table is a summary of
-that evidence, not a separate assessment.
-
-| # | Dimension | `code-review-skill` | Cursor Bugbot | GitHub Copilot code review | CodeRabbit | Qodo Merge | Greptile |
-|---|---|---|---|---|---|---|---|
-| 1 | Review-target correctness (§1) | Explicit contract — resolved review base, fail-closed, P0 on mismatch (#134, shipped) | Documented behavior — diffs against default base branch | `Not publicly specified` (base-resolution mechanics) | Documented — incremental per-push scoping; base-mismatch detection unspecified | Documented — per-commit trigger; base-mismatch detection unspecified | `Not publicly specified` |
-| 2 | Context-aware reasoning (§2) | Explicit contract — bounded expansion (availability) + typed authoritative/informational evidence (reasoning quality), kept as two separate mechanisms | Documented mechanism — repo rule files + similar-code lookup | Documented mechanism — instruction files/memory; reasoning-quality claim is unverified marketing language | Documented mechanism — definition/reference map, commit-co-change mining | Documented mechanism — full-repo access, PR-history-derived rules | Documented mechanism — codebase graph (most explicit availability claim found) |
-| 3 | Candidate finding validation / evidence discipline (§3, §6) | Explicit contract — 6-gate observation→claim→evidence→causal-chain→disconfirmation pipeline, plus a closed 5-value `confidence` field | `Not publicly specified` | Not documented as a mechanism; hallucination risk disclosed instead | Documented — judge-model grounding + generated verification checks ("receipts") | Documented — parallel specialist agents + judge-agent confidence filter | Per-finding confidence score surfaced to reader; pre-publication filtering unspecified |
-| 4 | Causal / root-cause reasoning (§4) | Explicit contract — causal-center derivation, shared-root-cause bar, "fail open toward separate findings" on weak evidence | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` |
-| 5 | Finding consolidation / duplicate handling (§4) | Explicit contract — required, exhaustive "affected locations" list on any consolidated finding | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | Documented, semantics differ — judge-agent removes duplicates across its own parallel agents' output, not single-defect multi-site consolidation | `Not publicly specified` |
-| 6 | Finding placement / locality (§5) | Explicit contract — fix/action location derived first; GitHub inline-commentability ranked last, never overrides it | Documented — comments at "exact location"; anchor-choice logic unspecified | `Not publicly specified` | Documented — comment "points at a specific span"; anchor-choice logic unspecified | Documented — file/line + fix suggestion; anchor-choice logic unspecified | Documented — inline comments at specific lines; anchor-choice logic unspecified |
-| 7 | Severity semantics (§7) | Explicit contract — P0/P1/P2 with defined entry criteria and an explicit blocking rule, decoupled from wording/tone | `Not publicly specified` (no taxonomy found) | `Not publicly specified` | `Not publicly specified` (informal labels only) | Documented, semantics differ — 1–5 effort score + security flag, no published taxonomy definition | Documented — published P0/P1/P2 taxonomy with stated meanings (own definitions, coincidental label overlap) |
-| 8 | Decision / verdict derivation (§8) | Explicit contract — deterministic P0/P1 tally, runs once, explicitly excludes wording/finding-count as inputs | Documented — merge-blocking is opt-in (default `neutral`) | Documented — comment-only by default, does not count toward required approvals | `Not publicly specified` | `Not publicly specified` | Documented — 0–5 aggregate PR score with defined meanings; whether it drives an actual merge gate is unspecified |
-| 9 | Re-review / revision-state handling (§9) | Explicit contract — deterministic SHA-based staged-delta fingerprint + separate per-finding validation state | Verified — incremental, reviews only commits since previous review | Documented — re-review is opt-in; vendor discloses a known duplicate-comment risk | Verified — incremental per-push scoping (most explicit default among competitors) | Documented — per-commit trigger updates the same comment; SHA-identity tracking unspecified | `Not publicly specified` beyond a UI-level re-trigger |
-| 10 | Uncertainty / fail-closed behavior (§10) | Explicit contract — a named fail-closed principle restated consistently across base-resolution, context-expansion, and runtime-validation policies | `Not publicly specified` | Not documented as a mitigation; hallucination risk disclosed instead | Documented filtering step (judge model drops ungrounded findings) — not stated as a named principle | Documented filtering step (judge agent drops low-confidence findings) — not stated as a named principle | Uncertainty surfaced via confidence score, not suppressed; further behavior `Not publicly specified` |
-| 11 | Behavioral evaluation / regression measurement (§11) | Deterministic contract tests (CI-enforced, spec-consistency only) + a defined benchmark corpus/metric contract; no public aggregate accuracy number located | Vendor claim — "resolution rate" methodology (52%→70%+ internal), no false-positive rate published | Vendor claim — "industry-standard and internal" benchmarks referenced, no numbers disclosed | Vendor-promoted third-party benchmark ("Martian"): F1 51.2%, precision 49.2%, recall 53.5% | Vendor benchmark (own methodology, public artifacts): F1 60.1%, highest recall among tools compared | Vendor benchmark (own methodology): 82% catch rate on a 50-bug/5-repo set |
-
-> **Interpretation note:** "Not publicly specified" means the reviewed
-> public material does not establish an explicit engine behavior or
-> contract; it does not mean the system lacks that behavior. Likewise, an
-> explicit contract does not by itself demonstrate superior behavioral
-> quality — see §11: no head-to-head accuracy comparison exists between
-> `code-review-skill` and any competitor on this page.
-
-Cursor Agent Review and Amazon Q Developer are intentionally left out of
-this table — neither had reasoning-level public documentation sufficient
-to research at this depth in this pass (see their own note near the end
-of the page); a row of nearly all `Not publicly specified` cells would
-not add scannable information.
 
 ## Dimension-by-dimension comparison
 
