@@ -167,19 +167,80 @@ is derived — it changes nothing about how findings are labeled or how
 P0/P1/P2 are derived (see "From findings to a decision" below), and none
 of its intermediate reasoning steps are exposed in a rendered finding.
 
-### Where a validated finding is anchored
+### Evidence location, symptom location, and fix/action location
 
-A validated finding is reported at its causal, root-defect location when
-that location can be established — which is not always where the
-symptom was first noticed. When one shared defect (a validator, helper,
-query, config value, contract, or invariant) is what actually propagates
-to several call paths or sites, that is one finding at the shared cause,
-not one near-duplicate finding per symptom. Every known manifestation
-site is still represented, in an **affected locations** list on that
-finding — nothing is silently dropped. This consolidation only applies
-once the shared cause is positively established; sites that merely rhyme
-or share a theme, without a demonstrated common cause, are reported as
-separate findings rather than over-merged. Canonical:
+Once a finding clears the validation above, one more question decides
+where it is reported: not every place the review *looked*, and not
+necessarily where the defect was first *noticed*, is where the finding
+*belongs*. Canonical:
+[`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md#deriving-the-fixaction-location)
+(this page only summarizes it; `finding.md` also owns the separate
+"evidence location" and "publication" fields this section doesn't
+restate).
+
+```text
+evidence location ≠ symptom location ≠ finding (fix/action) location
+```
+
+**Evidence can move. The finding must not drift with it.** A review
+follows callers, callees, sibling implementations, tests, and precedent
+code to gather evidence — but visiting a location and anchoring a
+finding there are different acts.
+
+- **Causal ownership.** The claim decides the anchor, not proximity or
+  where the diff is easiest to annotate: a claim *about cause* anchors at
+  the site that introduces the incorrect state or value, even when the
+  failure is only observed downstream; a claim *about unsafe handling of
+  an otherwise-valid upstream state* anchors at the downstream site that
+  fails to guard against it.
+- **Contract ownership.** There is no mechanical caller/callee
+  preference. Ownership is established from repository evidence — a
+  documented contract, existing enforcement elsewhere, established
+  lifecycle ordering — never from naming or position alone, and the same
+  reasoning extends to every contract-owning boundary (validation/guard,
+  state-transition/mutation, lifecycle, authorization, encoding/decoding,
+  synchronization/state-assumption). See
+  [[Specialist-Depth-Review]] for the underlying bounded caller/callee
+  model this reuses.
+- **Locality preservation during context expansion.** Reading a caller, a
+  test, a utility, or a precedent implementation for evidence never by
+  itself relocates the finding. A location becomes the anchor only when
+  the causal/contract reasoning above affirmatively establishes that it
+  owns the claim.
+- **Semantic honesty over false precision.** The narrowest location that
+  is still honest about where the defect lives wins — never a nearby,
+  merely-commentable line chosen because it's convenient to anchor there.
+- **GitHub-inline availability never redefines ownership.** Whether a
+  resolved location happens to be commentable on a GitHub PR decides
+  *how* it is published (inline vs. review body) — it never decides
+  *where* the finding semantically belongs. See
+  [[Feature-GitHub-Publication-and-Authorization]] for that publication
+  mechanic.
+
+Three short examples:
+
+| Case | Anchor |
+|---|---|
+| **Cause vs. symptom.** A pricing function returns a negative discount for a malformed coupon; a caller three frames away renders that value straight into an invoice total. | The claim "a malformed coupon can produce a negative discount" is about cause — the pricing function is the anchor, and the invoice-rendering call site is evidence, not the anchor. |
+| **The precedent trap.** A review reads a sibling implementation that handles the same input correctly, to show how the analogous case should behave. | The sibling implementation is evidence supporting the finding's claim — it is never itself the anchor, because it is not the thing that must change. |
+| **The nearest-line trap.** A missing state-machine transition is a property of a function's overall control flow, with no single line that represents it. | The function (or the described mechanism) is the anchor, not one of its lines picked merely to manufacture a precise-looking location. |
+
+When more than one location remains plausible, ranking and the
+fallback-to-unresolved behavior are exactly what `finding.md`'s
+canonical section governs — this page doesn't duplicate that ranking.
+
+### Where a validated finding is anchored across several sites
+
+The reasoning above selects **one** primary location for a single
+finding. Separately, when one shared defect (a validator, helper, query,
+config value, contract, or invariant) is what actually propagates to
+several call paths or sites, that is one finding at the shared cause, not
+one near-duplicate finding per symptom. Every known manifestation site is
+still represented, in an **affected locations** list on that finding —
+nothing is silently dropped. This consolidation only applies once the
+shared cause is positively established; sites that merely rhyme or share
+a theme, without a demonstrated common cause, are reported as separate
+findings rather than over-merged. Canonical:
 [`shared/policies/root-cause-consolidation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/root-cause-consolidation.md).
 
 ## From findings to a decision
