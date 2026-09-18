@@ -14,6 +14,21 @@ The four local Git repository-state categories, detected separately:
 report. See
 [`policies/repository-state.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/policies/repository-state.md).
 
+## Review-base policy compliance
+
+The review base `repository-state.md` resolves (an explicit
+caller-supplied base, or this Skill's own resolution) is also checked
+against the repository's own review-base policy: an explicit statement
+in its instructions first, else its configured remote default-branch
+signal — never a hardcoded name like `main`, and never Git `HEAD`
+substituted for it merely because it's readily available. When neither
+signal resolves reliably (for example, no configured remote), the check
+is silent — a valid, expected outcome, not a fallback of last resort. A
+reliably established mismatch is reported as one blocking P0, naming
+both branches, before implementation findings. See
+[[How-the-Review-Model-Works]] and
+[`shared/policies/review-base-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-base-policy.md).
+
 ## Invoking it
 
 Plain language, no required syntax:

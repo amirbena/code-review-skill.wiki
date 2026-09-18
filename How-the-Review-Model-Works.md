@@ -75,6 +75,36 @@ Canonical detail for all four:
 (`change-risk-signals.md`, `repository-expansion.md`,
 `large-pr-partitioning.md`, `review-stopping-criteria.md`).
 
+## Review-base policy compliance
+
+Separately from the metadata-only passes above, both Skills also run one
+always-on, repository-relative check: does the change under review
+target the integration base the target repository's own policy actually
+designates, or something else? This runs once repository-instruction
+discovery has resolved (its explicit-statement signal) and before the
+implementation-focused review begins, and — unlike the passes above — it
+can produce a **blocking P0 finding**, not subordinate metadata.
+
+- **Repository-relative, never a hardcoded branch name.** The required
+  base is resolved from the target repository's own signals for every
+  invocation — an explicit statement in its instructions first, else its
+  configured default/target branch — never assumed to be `main` or any
+  other fixed name.
+- **Fail-closed.** When either the repository-resolved review base or the
+  base under review cannot be established reliably, the check emits
+  nothing — no finding, no guessed branch name. Git `HEAD` is never
+  substituted for the required base merely because it is `HEAD`.
+- **Stacked PRs are unaffected.** On `github-pr-review`, this applies
+  only to the stack's resolved root, never to an intermediate layer's
+  legitimate parent-PR base (see "Stacked / dependent PRs" in
+  [[GitHub-PR-Review-Guide]]).
+- **Both Skills, one shared rule.** `local-code-review` and
+  `github-pr-review` apply the identical canonical policy; only how each
+  resolves "the base under review" differs (a PR's declared base ref vs.
+  this Skill's own resolved review base).
+
+Canonical: [`shared/policies/review-base-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-base-policy.md).
+
 ## Base reasoning, then evidence-driven depth
 
 Every dimension "Semantic change-implication reasoning" identifies gets

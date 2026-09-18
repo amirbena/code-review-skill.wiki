@@ -86,6 +86,23 @@ lower stack is read-only Repository Context, never an additional review
 target. See
 [`policies/stacked-pr-review.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/policies/stacked-pr-review.md).
 
+## Review-base policy compliance
+
+Separately from stack topology above, the review also checks the
+stack's resolved **root** (the repository's actual default/target
+branch, or the PR's own declared base for a non-stacked PR) against the
+target repository's own review-base policy — never an intermediate
+stack layer's parent-PR base, which is the legitimate stacked-PR case
+above, not a violation. The required base is resolved from the target
+repository's own signals (an explicit statement in its instructions,
+else its configured default branch), never a hardcoded name, and the
+check is silent whenever that base — or an unresolved stack topology
+itself — can't be established reliably; it never guesses and never
+substitutes `HEAD`. A reliably established mismatch is reported as one
+blocking P0, naming both branches, before implementation findings. See
+[[How-the-Review-Model-Works]] and
+[`shared/policies/review-base-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-base-policy.md).
+
 ## Checking runtime-validation evidence
 
 Repository-backed checkout mode itself never executes anything — cloning
