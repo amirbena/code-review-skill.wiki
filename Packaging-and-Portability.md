@@ -40,6 +40,18 @@ PowerShell: `./scripts/package-skills.ps1 <local|github|all>`. Needs the
 `zip`/`unzip` command-line tools on macOS/Linux, or PowerShell on
 Windows. Archives land under the ignored `dist/` directory.
 
+## Installing from the distribution repository
+
+Each release also publishes the built, self-contained Skill trees to a
+generated repository, `amirbena/code-review-skills`, which is what
+skills.sh and the Claude Code marketplace install from
+(`npx skills add amirbena/code-review-skills --skill <name>`). Direct
+release-zip installs are not equivalent: they send no install telemetry and
+are never listed on skills.sh. The page separates **verified** from merely
+**documented** install paths (Codex, Cursor, and Copilot are documented
+only until exercised). Canonical explanation:
+[`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md).
+
 ## What's never packaged
 
 Repository-development files — `AGENTS.md`, this repository's
