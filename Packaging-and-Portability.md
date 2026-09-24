@@ -28,7 +28,7 @@ deterministic link-rewrite across the staged Markdown (`../../shared/...`
 untouched, and the canonical source files remain the single source of
 truth.
 
-## Building an archive
+## Building an archive (manual / offline)
 
 ```bash
 ./scripts/package-skills.sh local    # -> dist/local-code-review-skill.zip
@@ -40,20 +40,72 @@ PowerShell: `./scripts/package-skills.ps1 <local|github|all>`. Needs the
 `zip`/`unzip` command-line tools on macOS/Linux, or PowerShell on
 Windows. Archives land under the ignored `dist/` directory.
 
-## Installing from the distribution repository
+## Distribution model
 
-Each release also publishes the built, self-contained Skill trees to a
-generated repository, `amirbena/code-review-skills`, which is what
-skills.sh and the Claude Code marketplace install from
-(`npx skills add amirbena/code-review-skills --skill <name>`). Direct
-release-zip installs are not equivalent: they send no install telemetry and
-are never listed on skills.sh. The page separates **verified** from merely
-**documented** install paths: skills.sh, Claude, Codex, Copilot, and Cursor installs
-have been exercised against v1.56.0; skills.sh updates and Windows
-are not yet. Claude, Codex, and Cursor also got a runtime smoke
-invocation of both Skills, which shows they load and follow their input
-contract, not that their reviews are correct. Canonical explanation:
-[`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md).
+```text
+source repository
+       ↓
+canonical deterministic build
+       ↓
+amirbena/code-review-skills
+       ↓
+skills.sh / Claude / Codex / Cursor / Copilot
+```
+
+- **What is distributed:** the two Skills, `local-code-review` and
+  `github-pr-review`, as deterministic, self-contained Skill trees.
+- **Where from:** `amirbena/code-review-skill` stays the canonical
+  development repository. Each release builds the trees and publishes them
+  to the generated `amirbena/code-review-skills` repository, which nobody
+  edits by hand. That repository is the normal consumer-facing install
+  surface.
+- **Vendor metadata:** plugin/marketplace files wrap the same canonical
+  trees. There are no vendor-specific copies of the Skills.
+
+## Recommended installation
+
+Install from the distribution repository through your tool's own mechanism.
+The portable path is:
+
+```bash
+npx skills add amirbena/code-review-skills --skill <name>
+```
+
+Claude Code, Codex, Cursor, and GitHub Copilot consume the same published
+distribution through their supported plugin/Skill mechanisms. Exact
+commands and per-tool update instructions live in
+[`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md),
+which is the authoritative guide.
+
+## Verification status (v1.56.0, 2026-09-24)
+
+Evidence is recorded in
+[#511](https://github.com/amirbena/code-review-skill/issues/511).
+
+| Consumer | Status |
+|---|---|
+| skills CLI / skills.sh | installation verified; cross-release update still pending |
+| Claude Code | installation and discovery verified; runtime smoke of both Skills verified |
+| Codex | installation and discovery verified; runtime smoke of both Skills verified |
+| Cursor | installation and discovery verified; runtime invocation verified |
+| GitHub Copilot | installation exercised; no runtime smoke recorded |
+
+Windows verification is still pending, and no per-tool update path is
+verified yet.
+
+"Runtime verified" means the Skill was discovered, loaded, and invoked
+successfully and respected its basic invocation and input contract. It does
+not mean review-quality correctness was established by that smoke test;
+review quality is covered by the repository's deterministic tests and
+benchmark (see [[Benchmark-Testing]]).
+
+## Manual / offline installation (fallback)
+
+Release ZIPs on GitHub Releases remain valid archival and manual
+distribution artifacts, useful offline or where managed installation is
+unavailable. A direct ZIP install is not equivalent to managed
+distribution: it sends no skills.sh install telemetry, so it does not
+contribute to skills.sh listing or discovery, and it has no update command.
 
 ## What's never packaged
 
