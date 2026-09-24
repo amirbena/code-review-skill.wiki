@@ -81,8 +81,10 @@ scale or a separate verdict. See [[Specialist-Depth-Review]].
 
 When the review considers running a repository-declared test/lint
 command, check the `Validation` section for whether it actually
-`executed`/`failed`/`skipped`/`unavailable`, and its `sandbox` or
-`trusted-host` provenance if it ran — see
+`executed`/`failed`/`skipped`/`unavailable`, and its `sandbox`,
+`trusted-host`, or `host` provenance if it ran. The repository's own
+tests run on your machine by default; say "run the tests in a sandbox"
+to opt out — see
 [[Feature-Runtime-Validation-Evidence]].
 
 ## What it never does

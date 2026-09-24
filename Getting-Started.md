@@ -51,7 +51,8 @@ or degrades either review — see
 
 If you asked either Skill to run the repository's own tests/lint as
 evidence, check the report's `Validation` section to see whether it
-actually ran and on which backend (`sandbox` or `trusted-host`) — see
+actually ran and on which backend (`sandbox`, `trusted-host`, or `host`)
+— repository tests run on your machine by default — see
 [[Feature-Runtime-Validation-Evidence]].
 
 ## Where to go next

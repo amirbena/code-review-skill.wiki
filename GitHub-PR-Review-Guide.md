@@ -109,9 +109,12 @@ Repository-backed checkout mode itself never executes anything — cloning
 PR code is not permission to run it. Separately, an optional
 runtime-validation capability may run one repository-declared test/lint
 command (or a targeted per-finding reproduction) inside a verified
-isolation boundary. Check the report's `Validation` section for whether
-it `executed`/`failed`/`skipped`/`unavailable`, and its `sandbox` or
-`trusted-host` provenance if it ran — see
+isolation boundary — except the repository's own test command, which
+runs on your machine by default. For an untrusted fork PR, say "run the
+tests in a sandbox" so the PR's test code never runs on your host. Check
+the report's `Validation` section for whether it
+`executed`/`failed`/`skipped`/`unavailable`, and its `sandbox`,
+`trusted-host`, or `host` provenance if it ran — see
 [[Feature-Runtime-Validation-Evidence]].
 
 ## What it never does

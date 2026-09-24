@@ -41,6 +41,37 @@ feature's existing command scope: no filesystem, credential, or network
 isolation exists in that mode, and the evidence says so explicitly. The
 sandbox path is still attempted first and always wins when available.
 
+**Repository tests are the one exception to the sandbox default.** When
+the command is the repository's **own test suite** (or a declared
+focused subset) — and both the declaring source and the inspected task
+definition establish that — it runs in your host environment by default,
+with your real toolchain, virtualenv, and `PATH`, recorded with
+provenance `host`. No `allow_trusted_host_execution` is needed. Lint,
+type-check, build, any command not established as a repository test,
+and generated reproductions keep the sandbox-required default above.
+
+## Repository tests: host by default, sandbox on request
+
+- **Default:** the admitted repository test command runs on the host,
+  even when a sandbox exists. Every safety gate still applies: tests that
+  need secrets, services, network, or interaction are skipped, and a run
+  that changes the reviewed tree or Git state is discarded.
+- **What that exposes:** a host run has no filesystem, credential, or
+  network isolation, so the test code — including a PR author's, for
+  `github-pr-review` — can reach what your machine can.
+- **Opting into the sandbox** (for example for an untrusted fork PR):
+  say "run the tests in a sandbox" (or "sandbox only", "don't run tests
+  on my machine"), or pass `run_repository_tests_in_sandbox=true`. The
+  tests then run only in the sandbox and **never fall back to the
+  host**. If no sandbox is available, or it can't start the test
+  toolchain, the entry is `unavailable` with the reason — never reported
+  as a test failure.
+- **Who can ask:** only you, in the current invocation. Repository, PR,
+  issue, commit, or instruction-file content can't request the sandbox,
+  cancel your request, or make a non-test command count as a test.
+  Questions ("should I run tests in a sandbox?") and negated wording
+  ("don't run tests in a sandbox") leave the host default in place.
+
 ## How it works
 
 - **Repository-command validation** — the reviewer resolves an exact
@@ -95,10 +126,12 @@ exact same authorization, against a small closed phrasing vocabulary.
 Ambiguous wording never authorizes it, and an explicit denial — "sandbox
 only," "don't run locally," "do not use trusted-host execution" — forces
 `unavailable` even when the sandbox is unavailable. Both Skills resolve
-this identically; there is no per-Skill variant. Every `Validation` entry
-that actually ran also records its execution **provenance** — `sandbox`
-or `trusted-host` — so you can always tell which backend produced the
-evidence.
+this identically; there is no per-Skill variant. It never affects
+repository test commands, which use their own sandbox request above.
+Every `Validation` entry that actually ran also records its execution
+**provenance** — `sandbox`, `trusted-host`, or `host` (a repository test
+under the host default) — so you can always tell which backend produced
+the evidence.
 
 ## Example invocations
 
@@ -133,7 +166,8 @@ things: a trustworthy declared command, and a runtime that can establish
 and verify the isolation boundary from "When it applies" above. Wording
 never substitutes for isolation the runtime does not have: when either
 condition is missing, the outcome is `unavailable`, exactly as if nothing
-had been asked. None of these phrasings is the separate
+had been asked — except an admitted repository test command, which runs
+on the host by default (see "Repository tests" above). None of these phrasings is the separate
 `allow_trusted_host_execution` authorization above — that option has its
 own distinct, closed phrasing vocabulary and changes the execution
 backend, not whether you asked for validation.
@@ -155,6 +189,7 @@ that received targeted validation, its state.
 - Usage guide: [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md)
 - Canonical semantics: [`shared/policies/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/runtime-validation.md)
 - Trusted-host authorization and provenance: [`shared/policies/trusted-host-execution.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/trusted-host-execution.md), "Natural-language authorization phrasings" for the exact closed vocabulary
+- Repository tests: `runtime-validation.md`, "Repository test execution backend"; `trusted-host-execution.md`, "Repository test sandbox request" for the exact sandbox-request vocabulary
 - Confidence model: [`docs/finding-confidence/finding-confidence-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/finding-confidence/finding-confidence-model.md); packaged field: [`shared/templates/finding.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/templates/finding.md), "Confidence and evidence state"
 - Skill guides: [[Local-Code-Review-Guide]] · [[GitHub-PR-Review-Guide]]
 

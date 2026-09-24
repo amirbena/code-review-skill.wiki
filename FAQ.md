@@ -38,21 +38,22 @@ deletes branches, or changes approval-count / stale-review branch
 protection rules.
 
 **Does either Skill run my tests, linters, or build?**
-No — not even in `github-pr-review`'s optional repository-backed
-checkout mode. Cloning PR code is not permission to execute it. Optional
-runtime-validation evidence uses a repository-declared command under a
-verified isolation boundary, and is bounded. When that isolation boundary
-is unavailable, it stays `unavailable` by default; a user can explicitly,
-out-of-band, and per-invocation authorize a bounded trusted-host
-execution path instead, with no sandbox guarantees and clearly-labeled
-evidence — see
+Linters and builds: not unless a verified isolation boundary exists (or
+you explicitly authorize trusted-host execution for that invocation).
+Tests: when the review decides to run the repository's **own declared
+test command**, it runs on your machine by default, with no sandbox
+isolation and clearly-labeled `host` evidence; every safety gate still
+applies. Say "run the tests in a sandbox" (or "sandbox only") to make
+them sandbox-only for that invocation — they then never fall back to
+your machine. Cloning PR code in `github-pr-review`'s repository-backed
+mode is still not, by itself, permission to execute anything — see
 [`docs/features/runtime-validation.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/runtime-validation.md).
 
 **How can I tell whether runtime validation actually ran, and where?**
 Check the report's `Validation` section. Each entry shows `executed`,
 `failed`, `skipped`, or `unavailable` with a reason, and every
-`executed`/`failed` entry also carries **provenance** — `sandbox` or
-`trusted-host` — telling you which backend produced it. If you don't see
+`executed`/`failed` entry also carries **provenance** — `sandbox`,
+`trusted-host`, or `host` — telling you which backend produced it. If you don't see
 the section, or every entry is `skipped`/`unavailable`, nothing ran on
 any machine. See [[Feature-Runtime-Validation-Evidence]].
 
