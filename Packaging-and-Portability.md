@@ -50,7 +50,9 @@ release-zip installs are not equivalent: they send no install telemetry and
 are never listed on skills.sh. The page separates **verified** from merely
 **documented** install paths: skills.sh, Claude, Codex, Copilot, and Cursor installs
 have been exercised against v1.56.0; skills.sh updates and Windows
-are not yet. Canonical explanation:
+are not yet. Claude, Codex, and Cursor also got a runtime smoke
+invocation of both Skills, which shows they load and follow their input
+contract, not that their reviews are correct. Canonical explanation:
 [`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md).
 
 ## What's never packaged
