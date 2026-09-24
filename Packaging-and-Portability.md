@@ -48,8 +48,8 @@ skills.sh and the Claude Code marketplace install from
 (`npx skills add amirbena/code-review-skills --skill <name>`). Direct
 release-zip installs are not equivalent: they send no install telemetry and
 are never listed on skills.sh. The page separates **verified** from merely
-**documented** install paths: skills.sh, Claude, Codex, and Copilot installs
-have been exercised against v1.56.0; Cursor, skills.sh updates, and Windows
+**documented** install paths: skills.sh, Claude, Codex, Copilot, and Cursor installs
+have been exercised against v1.56.0; skills.sh updates and Windows
 are not yet. Canonical explanation:
 [`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md).
 
