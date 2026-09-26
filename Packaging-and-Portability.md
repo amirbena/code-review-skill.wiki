@@ -20,7 +20,7 @@ skills/<name>/metadata/…            →   metadata/…
 shared/policies/…, shared/templates/…  →  shared/policies/…, shared/templates/…
 ```
 
-[`scripts/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/package-manifest.json)
+[`scripts/packaging/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/packaging/package-manifest.json)
 is the single source of truth for archive contents. `SKILL.md` moves from
 source depth 2 to archive depth 0, so packaging applies a narrow,
 deterministic link-rewrite across the staged Markdown (`../../shared/...`
@@ -174,6 +174,7 @@ see [[Development-Workflow]].
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
+| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
 | [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
 | [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |

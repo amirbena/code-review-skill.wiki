@@ -45,6 +45,8 @@ Not sure which one you need? See [[Choosing-a-Review-Skill]].
 - Contributing to *this* repository → [[Development-Workflow]]
 - Understanding this repository's own review-quality benchmark and its
   PR-time selection/gating pipeline → [[Benchmark-Testing]]
+- Understanding what a review records about itself, and how that differs from
+  benchmark ground truth → [[Feature-Review-Execution-Telemetry]]
 - "Where's the canonical source for X?" → [[Repository-Documentation-Map]]
 - Comparing against CodeRabbit, Qodo, Greptile, Copilot, Cursor, Amazon Q → [[AI-Code-Review-Landscape]]
 - Quick answers → [[FAQ]]
@@ -86,6 +88,7 @@ Full ownership map: [[Repository-Documentation-Map]].
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
+| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
 | [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
 | [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |

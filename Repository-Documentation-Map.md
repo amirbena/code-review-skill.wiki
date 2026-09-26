@@ -23,7 +23,7 @@ know or change X — where's the canonical source?"*
 | Release process, CHANGELOG, SemVer | [`docs/RELEASE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/RELEASE.md), [`policies/release-changelog-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/release-changelog-policy.md) |
 | Contribution ownership / Issue classification | [`policies/contribution-ownership-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/contribution-ownership-policy.md), [`CONTRIBUTING.md`](https://github.com/amirbena/code-review-skill/blob/main/CONTRIBUTING.md) |
 | Test suite structure | [`tests/README.md`](https://github.com/amirbena/code-review-skill/blob/main/tests/README.md) |
-| Repository-development design records not yet packaged (contextual-evidence model, finding-confidence model, finding-identity contracts, candidate-finding validation, benchmark) | [`docs/review-context/`](https://github.com/amirbena/code-review-skill/tree/main/docs/review-context), [`docs/finding-confidence/`](https://github.com/amirbena/code-review-skill/tree/main/docs/finding-confidence), [`docs/findings/`](https://github.com/amirbena/code-review-skill/tree/main/docs/findings), [`docs/candidate-finding-validation/`](https://github.com/amirbena/code-review-skill/tree/main/docs/candidate-finding-validation), [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark) |
+| Repository-development design records not yet packaged (contextual-evidence model, finding-confidence model, finding-identity contracts, candidate-finding validation, benchmark) | [`docs/review-context/`](https://github.com/amirbena/code-review-skill/tree/main/docs/review-context), [`docs/finding-confidence/`](https://github.com/amirbena/code-review-skill/tree/main/docs/finding-confidence), [`docs/findings/`](https://github.com/amirbena/code-review-skill/tree/main/docs/findings), [`docs/candidate-finding-validation/`](https://github.com/amirbena/code-review-skill/tree/main/docs/candidate-finding-validation), [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark), [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/runtime_platform/benchmark), [`docs/review-telemetry/`](https://github.com/amirbena/code-review-skill/tree/main/docs/review-telemetry), [`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture) |
 
 ## Canonical vs. explanatory
 
@@ -54,9 +54,13 @@ license to change the canonical file to match the Wiki.
   documented?** →
   [`policies/documentation-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/documentation-policy.md).
 - **…find the exact packaging manifest?** →
-  [`scripts/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/package-manifest.json).
+  [`scripts/packaging/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/packaging/package-manifest.json).
 - **…understand a benchmark fixture or metric?** →
-  [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md).
+  [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md)
+  (corpus) and
+  [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/runtime_platform/benchmark) (contracts and metrics).
+- **…understand what review telemetry records?** →
+  [[Feature-Review-Execution-Telemetry]].
 - **…understand the PR-time benchmark selection/gating pipeline or the
   nightly drift loop?** → [[Benchmark-Testing]], which mirrors
   [`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture).
@@ -94,6 +98,7 @@ linked file actually says, that's a Wiki bug.
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
+| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
 | [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
 | [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |

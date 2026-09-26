@@ -45,6 +45,28 @@ of them compose into a single review rather than independent verdicts.
 See [[Specialist-Depth-Review]] for the full model; it is not a second
 scope model or a plugin architecture, and this page does not restate it.
 
+## Measurement layers (repository-development)
+
+Alongside the review pipeline — never inside a review's decision logic:
+
+```text
+evidence → reasoning → findings / decision      (the review itself)
+              │
+              └─ observed by → execution telemetry   (never decision-affecting)
+
+benchmark loop (separate): corpus → PR-time Top-K selection
+                                  → scheduled sentinel / comprehensive lanes
+                                  → drift detection → shadow validation
+```
+
+Telemetry records what a review touched; the benchmark loop tests whether
+reviewers are right against known cases. They do not feed each other or the
+decision. See [[Feature-Review-Execution-Telemetry]] and
+[[Benchmark-Testing]]; the canonical layer map is
+[`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture).
+Historical analytics and learning are a product-layer boundary outside the
+Skill.
+
 ## Separation of concerns
 
 | Concern | Owned by |
@@ -103,6 +125,7 @@ read it directly so it never goes stale here.
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
+| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
 | [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
 | [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
