@@ -163,6 +163,7 @@ This guide only summarizes them.
 | [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
+| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
 | [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
