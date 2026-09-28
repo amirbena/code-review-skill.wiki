@@ -77,12 +77,15 @@ leading `<repo-alias>:` qualifier on `location` (for example
 which repository a finding belongs to; a single-repository review never
 renders this qualifier.
 
-This is distinct from the read-only **external compatibility context**
-capability, which fetches bounded, informational context about a
-repository the caller did *not* name as a member, purely to inform
-review of one, single Review Target. A repository referenced that way
-never becomes a member, never gets its own findings, and is never
-combined into the Review Metadata this capability adds.
+This is distinct from
+[#133](https://github.com/amirbena/code-review-skill/issues/133),
+"Evaluate cross-repository context for compatibility review" — an open,
+**not yet implemented** proposal for bounded, read-only, informational
+context about a repository the caller did *not* name as a member, purely
+to inform review of one, single Review Target. If and when #133 ships, a
+repository referenced that way would never become a member, never get
+its own findings, and never be combined into the Review Metadata this
+capability adds.
 
 ## Example
 
