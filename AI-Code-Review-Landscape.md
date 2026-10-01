@@ -639,12 +639,12 @@ under "testing":
   #56, closed/shipped), and duplicate/same-root-cause noise
   ([`duplicate-noise.md`](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/duplicate-noise.md),
   #57), run over a corpus of roughly 180 fixtures
-  ([`docs/benchmark/corpus/`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/corpus/README.md)).
+  ([`benchmark/corpus/`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/corpus/README.md)).
   Execution is split into Class 1 (automatic, repository-triggered —
   documented as **"currently unprovisioned, not further pursued"**) and
   Class 2 (maintainer-scheduled Claude Cloud Routines, with a concrete
   runner —
-  [`cloud-routine-integration.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/cloud-routine-integration.md)
+  [`cloud-routine-integration.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/cloud-routine-integration.md)
   — that runs sentinel/comprehensive modes and persists results as GitHub
   issue comments, "never a contributor/merge prerequisite").
 

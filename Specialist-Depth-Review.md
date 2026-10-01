@@ -126,11 +126,11 @@ moment a new one lands unless updated alongside it — see
 ## Benchmark coverage (#85)
 
 A dedicated benchmark sub-corpus —
-[`docs/benchmark/corpus/specialist-depth-composition/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark/corpus/specialist-depth-composition) —
+[`benchmark/corpus/specialist-depth-composition/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark/corpus/specialist-depth-composition) —
 pins the *architecture-level* composition contract this page describes,
 as distinct from any single capability's domain correctness (which each
 capability's own fixture corpus, e.g.
-[`security-deepening/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark/corpus/security-deepening),
+[`security-deepening/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark/corpus/security-deepening),
 already owns). It covers: zero/one/multiple capabilities composing into
 one review, a superficial file/path signal that must not force
 activation, semantic evidence triggering deepening with no expected file
@@ -138,7 +138,7 @@ type, cascading activation bounded by repository-expansion, and depth
 never by itself expanding required remediation. It does not re-test any
 capability's own domain reasoning — that would duplicate, not extend,
 the domain corpora. See
-[`docs/benchmark/corpus/specialist-depth-composition/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/corpus/specialist-depth-composition/README.md)
+[`benchmark/corpus/specialist-depth-composition/README.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/corpus/specialist-depth-composition/README.md)
 for the full case table; this Wiki does not reproduce it.
 
 ## What this is not

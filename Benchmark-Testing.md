@@ -4,14 +4,14 @@ A contributor-oriented orientation page for **this repository's own**
 review-quality benchmark and its new PR-time selection/gating pipeline —
 not a user-facing capability of either Skill. Every rule here is owned by
 [`docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md)
-and [`docs/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark) —
+and [`benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark) (ownership: [`benchmark/README.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/README.md)) —
 this page links out rather than restating them, per the same
 canonical/Wiki boundary [[Feature-Pages]] states for feature pages.
 
 ## Why it exists
 
 Three things used to be true independently: a fixed benchmark corpus
-existed ([`docs/benchmark/corpus/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark/corpus)),
+existed ([`benchmark/corpus/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark/corpus)),
 deterministic match/quality metrics existed
 ([`match-criteria.md`](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/match-criteria.md),
 [`missed-and-incorrect-findings.md`](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/missed-and-incorrect-findings.md),
@@ -167,14 +167,14 @@ stays at the orientation level. Canonical detail:
   beside, and is distinct from, this benchmark tree.
 - [[Development-Workflow]] — general repository-development entrypoint.
 - [[Repository-Documentation-Map]] — where every kind of canonical
-  content lives, including `docs/benchmark/`.
+  content lives, including `benchmark/`.
 - [[Architecture-Overview]] — the Skills' own review architecture, a
   separate concern from this repository-development measurement tree.
 
 ## Canonical references
 
 - [`docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md) — the cross-component DAG, layer ownership, and runtime contract.
-- [`docs/benchmark/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark/README.md) — the full benchmark document map.
+- [`benchmark/README.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/README.md) — the full benchmark document map.
 
 ---
 
