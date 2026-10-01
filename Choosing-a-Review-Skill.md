@@ -88,6 +88,7 @@ Full side-by-side capability matrix:
 | [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
 | [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
+| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
 | [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
