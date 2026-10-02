@@ -68,6 +68,22 @@ work?**
 No. Missing optional context never fails or degrades a review — it
 proceeds on repository/diff-driven reasoning alone.
 
+**Does "unresolved" mean no caller or consumer exists?**
+No. `unresolved` means the review could not establish the relationship
+(ambiguous dispatch, unsupported language shape, no usable capability). It
+is shown under **Context gaps** and never claims the relationship was
+checked. Only `resolved_none` means the search ran and found nothing. See
+[[Feature-Relationship-Aware-Context]].
+
+**Does the review build a repository graph or index, or remember
+relationships between reviews?**
+No. Relationships are looked up per review, only when a trigger raises the
+question, with repository search as the baseline. A host may optionally
+supply a `relationship-query` capability, consumed as a verifiable claim
+with search fallback. There is no graph database, no GraphRAG, no
+cross-review memory, and no dedicated local deterministic relationship
+index in the delivered architecture.
+
 **Can a P2 finding ever block a clean/approved result?**
 No — never, no matter how many P2 findings exist or how strongly worded
 one is. Only P0/P1 findings block. See
@@ -126,6 +142,7 @@ See [[AI-Code-Review-Landscape]] and
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
 | [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
+| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
 | [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |

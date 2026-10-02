@@ -62,7 +62,10 @@ own:
   infra/config, diff size) maps to `standard` / `elevated` / `deep`.
 - **Repository-expansion** — bounded, ring-based follow-through on fired
   triggers (call site, interface/contract, migration/schema, config
-  consumer), scaled by that same depth.
+  consumer), scaled by that same depth. Each relationship it asks about
+  ends resolved-with-evidence, resolved-with-none, or unresolved, and
+  unresolved ones are disclosed as Context gaps — see
+  [[Feature-Relationship-Aware-Context]].
 - **Large-PR partitioning** — conditional; activates only above a fixed
   diff-size threshold, splitting a large change into coherent review
   units that are each fully reviewed and then aggregated/de-duplicated.
@@ -308,6 +311,7 @@ directly — this page never overrides it.
 | [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
 | [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
 | [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
+| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
 | [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
 | [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
 | [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
