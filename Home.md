@@ -35,7 +35,7 @@ Not sure which one you need? See [[Choosing-a-Review-Skill]].
 ## Where to start
 
 - New to the project → [[Getting-Started]]
-- Want the mental model before diving into policy files → [[How-the-Review-Model-Works]] and [[Architecture-Overview]]
+- Want the mental model before diving into policy files → [[How-the-Review-Model-Works]] and [[Architecture-Overview]] (the entry point to the architecture pages)
 - Want to know when a review goes deeper than its base pass → [[Specialist-Depth-Review]]
 - Using `local-code-review` → [[Local-Code-Review-Guide]]
 - Using `github-pr-review` → [[GitHub-PR-Review-Guide]]
@@ -81,7 +81,12 @@ Full ownership map: [[Repository-Documentation-Map]].
 | [[Getting-Started]] | First steps to package and run either Skill. |
 | [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
 | [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Component-level map of how the repository's pieces fit together. |
+| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
+| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
+| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
+| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
+| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
+| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
 | [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
 | [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
 | [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |

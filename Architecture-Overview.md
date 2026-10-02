@@ -1,109 +1,109 @@
 # Architecture Overview
 
-The component-level map. Canonical, exhaustive version:
-[`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md) —
-this page is a shorter concept-first companion to it, not a replacement.
+This page is the entry point to the architecture. It answers, briefly:
+what `code-review-skill` is, what its major pieces are, why there are two
+Skills, and what they share. The pages it links to go one level deeper.
 
-## Module map
+This Wiki is explanatory. The repository is normative — when a page here
+and a repository policy disagree, the policy wins. The exhaustive,
+canonical map is
+[`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md).
 
-```text
-                 shared/
-            review policies
-                  │
-         ┌────────┴────────┐
-         │                 │
-local-code-review    github-pr-review
-         │                 │
- local report        GitHub delivery
+## What is `code-review-skill`?
+
+A pair of **Code Review Agent Skills** that review code and return
+evidence-backed **P0 / P1 / P2** findings and a single decision. A Skill
+here is a bundle of written instructions that an AI agent follows, not a
+running service. The review is performed by the agent reading those
+instructions; the repository's Python code supports testing, packaging,
+and benchmarking, and is not part of the review itself.
+
+## Why two Skills?
+
+The *target* being reviewed differs; the *standard* it is reviewed against
+does not.
+
+| Skill | Reviews | Delivers |
+|---|---|---|
+| `local-code-review` | the changes in a local Git repository (committed, staged, unstaged, untracked) | one report returned to the caller |
+| `github-pr-review` | an existing GitHub Pull Request | a report, or — only when authorized — a GitHub review |
+
+Each Skill is an **adapter**: it knows how to acquire its kind of target
+and how to deliver the result. Everything in between is shared.
+
+## What is shared?
+
+One **shared review engine** — scope, reasoning, evidence rules, severity,
+coverage, and the decision rule — consumed identically by both Skills, so
+a P1 means the same thing in either. See [[Shared-Review-Engine]].
+
+## The big picture
+
+```mermaid
+flowchart LR
+    LOCAL["local-code-review<br/>adapter"] --> ENGINE
+    GH["github-pr-review<br/>adapter"] --> ENGINE
+    ENGINE["Shared review engine"] --> OUT["Findings → Decision → Output"]
 ```
 
-| Location | Owns |
-|---|---|
-| [`shared/policies/`](https://github.com/amirbena/code-review-skill/tree/main/shared/policies) | portable review semantics used identically by both Skills — scope, severity, evidence, review-context, review-evidence, review-ownership, change-risk, repository-expansion, large-PR partitioning, stopping criteria, runtime-validation, trusted-host-execution, parallel-review, specialist-depth composition and its domain-specific deepening capabilities, and more |
-| [`shared/templates/`](https://github.com/amirbena/code-review-skill/tree/main/shared/templates) | the canonical finding and review-summary shapes both Skills render |
-| [`skills/local-code-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/local-code-review) | local-Git-specific rules with no PR analogue |
-| [`skills/github-pr-review/`](https://github.com/amirbena/code-review-skill/tree/main/skills/github-pr-review) | GitHub-delivery rules with no local analogue |
+The system has three planes. They are separate on purpose.
 
-## Thin runbooks, canonical policy owners
-
-A runbook (`skills/<name>/runbooks/`) defines *flow and ordering only* —
-which policy governs each phase — never a second copy of that policy's
-decision tables. Reusable semantics live in `shared/policies/`;
-Skill-specific semantics live in that Skill's own `policies/`. See
-[`policies/skill-development-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/skill-development-policy.md),
-"Runbook Design."
-
-## Base reasoning plus evidence-driven specialist depth
-
-Base review reasoning (`review-scope.md`) runs unconditionally for every
-materially implicated dimension. Layered on top, `specialist-depth.md`
-owns the composition contract for when that base reasoning's own
-evidence justifies going further with one of the five implemented
-domain-specific deepening capabilities (Security, Distributed Systems,
-Database/Migration, Performance, Dependency/Supply-Chain) — and how 0..N
-of them compose into a single review rather than independent verdicts.
-See [[Specialist-Depth-Review]] for the full model; it is not a second
-scope model or a plugin architecture, and this page does not restate it.
-
-## Measurement layers (repository-development)
-
-Alongside the review pipeline — never inside a review's decision logic:
-
-```text
-evidence → reasoning → findings / decision      (the review itself)
-              │
-              └─ observed by → execution telemetry   (never decision-affecting)
-
-benchmark loop (separate): corpus → PR-time Top-K selection
-                                  → scheduled sentinel / comprehensive lanes
-                                  → drift detection → shadow validation
+```mermaid
+flowchart TB
+    subgraph REVIEW["Review plane — what runs when someone asks for a review"]
+        A["Adapters (local / GitHub)"] --> E["Shared engine"] --> D["Decision + output"]
+        C["Capabilities (optional depth)"] -.-> E
+    end
+    subgraph RELIABILITY["Reliability plane — checks that the review stays correct"]
+        T["Deterministic tests"] --> B["LLM benchmark (scheduled)"]
+    end
+    subgraph DIST["Distribution plane — how the Skills reach users"]
+        P["Build → packaged Skills → distribution repository"]
+    end
+    RELIABILITY -. "verifies" .-> REVIEW
+    REVIEW -. "is packaged by" .-> DIST
 ```
 
-Telemetry records what a review touched; the benchmark loop tests whether
-reviewers are right against known cases. They do not feed each other or the
-decision. See [[Feature-Review-Execution-Telemetry]] and
-[[Benchmark-Testing]]; the canonical layer map is
-[`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture).
-Historical analytics and learning are a product-layer boundary outside the
-Skill.
+| Plane | Purpose | Page |
+|---|---|---|
+| **Review** | Produce a review of one target | [[Local-Code-Review-Architecture]], [[GitHub-PR-Review-Architecture]], [[Shared-Review-Engine]], [[Capabilities]] |
+| **Reliability** | Verify the policies and the review quality; never part of a review request | [[Reliability-and-Benchmarks]] |
+| **Distribution** | Build and publish self-contained Skill archives | [[Packaging-and-Portability]] |
 
-## Separation of concerns
+## Where capabilities and reliability fit
 
-| Concern | Owned by |
-|---|---|
-| Review reasoning (what's wrong, why, severity) | `shared/policies/`, consumed identically by both Skills |
-| Local Git state inspection | `local-code-review` |
-| GitHub state inspection + delivery | `github-pr-review` |
-| Orchestration (which Skill runs when, loop control, applying fixes) | the calling workflow — **never** either Skill |
-| Implementation ownership (writing/fixing code) | the implementing Agent or developer — **never** either Skill |
+- **Capabilities** are optional pieces of review behavior — resolving a
+  ticket, going deeper on a security-sensitive change, rendering a UI —
+  that load only when a review needs them and add evidence to the same
+  engine. They do not become separate reviewers. See [[Capabilities]].
+- **Reliability infrastructure** — tests and a benchmark — sits outside
+  the review path. It checks the Skills; it is never consulted while a
+  review runs. See [[Reliability-and-Benchmarks]].
 
-## Orchestration boundary
+## Reading path
 
-Neither Skill decides when it runs again. `local-code-review` requires
-fresh, explicit user approval for every single invocation — the first
-review and every re-review after a fix. An implementing Agent never
-invokes `github-pr-review` against the PR it just opened or updated —
-that's the calling workflow's job, enforced at two separate points
-(orchestration prevention **and** a Skill-level defensive check). See
-[`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md) §4–5
-and
-[`policies/review-orchestration-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/review-orchestration-policy.md).
+1. [[Shared-Review-Engine]] — the common kernel.
+2. [[Local-Code-Review-Architecture]] — adapter one.
+3. [[GitHub-PR-Review-Architecture]] — adapter two.
+4. [[Capabilities]] — optional depth layered on the engine.
+5. [[Reliability-and-Benchmarks]] — how the system is checked.
 
-## Packaging: source vs. distribution layout
+For how to *use* the Skills rather than how they are built, see
+[[Choosing-a-Review-Skill]], [[Local-Code-Review-Guide]], and
+[[GitHub-PR-Review-Guide]]. For the concept-level pipeline walkthrough, see
+[[How-the-Review-Model-Works]].
 
-Source layout (`skills/<name>/`, `shared/`) and the flat archive layout
-that ships are intentionally different — see [[Packaging-and-Portability]]
-for the consumer-facing summary, and
-[`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md) §7
-for the exact substitution rules packaging applies.
+## Two boundaries worth knowing early
 
-## What's deliberately not built
-
-`docs/ARCHITECTURE.md`'s "Future work" section lists what is intentionally
-absent today — for example, automatic branch-protection changes beyond
-one opt-in required-check setup, and any execution of a target
-repository's own tests/build/lint. This Wiki doesn't restate that list;
-read it directly so it never goes stale here.
+- **Orchestration is not the Skills' job.** Neither Skill decides when it
+  runs again. `local-code-review` requires fresh, explicit approval for
+  every invocation, including re-reviews after a fix. See
+  [`policies/review-orchestration-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/review-orchestration-policy.md).
+- **Some things are deliberately not built.** For example, neither Skill
+  runs a target repository's own tests or build. The canonical list is the
+  "Future work" section of
+  [`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md);
+  read it there so it does not go stale here.
 
 ---
 
@@ -115,7 +115,12 @@ read it directly so it never goes stale here.
 | [[Getting-Started]] | First steps to package and run either Skill. |
 | [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
 | [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Component-level map of how the repository's pieces fit together. |
+| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
+| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
+| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
+| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
+| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
+| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
 | [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
 | [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
 | [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |

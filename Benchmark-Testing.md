@@ -176,6 +176,8 @@ stays at the orientation level. Canonical detail:
 - [`docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/benchmark-measurement-architecture/benchmark-measurement-architecture-model.md) — the cross-component DAG, layer ownership, and runtime contract.
 - [`benchmark/README.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/README.md) — the full benchmark document map.
 
+**Where this fits among the repository's checks:** [[Reliability-and-Benchmarks]].
+
 ---
 
 ## Wiki Page Map
@@ -186,7 +188,12 @@ stays at the orientation level. Canonical detail:
 | [[Getting-Started]] | First steps to package and run either Skill. |
 | [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
 | [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Component-level map of how the repository's pieces fit together. |
+| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
+| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
+| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
+| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
+| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
+| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
 | [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
 | [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
 | [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
