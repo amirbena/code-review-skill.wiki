@@ -39,19 +39,15 @@ a P1 means the same thing in either. See [[Shared-Review-Engine]].
 
 ## The big picture
 
-```mermaid
-flowchart LR
-    LOCAL["local-code-review<br/>adapter"] --> ENGINE
-    GH["github-pr-review<br/>adapter"] --> ENGINE
-    ENGINE["Shared review engine"] --> OUT["Findings → Decision → Output"]
-```
-
-The system has three planes. They are separate on purpose.
+The system has three planes, kept separate on purpose. Inside the review
+plane, the two Skills are adapters over one shared engine.
 
 ```mermaid
 flowchart TB
     subgraph REVIEW["Review plane — what runs when someone asks for a review"]
-        A["Adapters (local / GitHub)"] --> E["Shared engine"] --> D["Decision + output"]
+        L["local-code-review<br/>adapter"] --> E["Shared review engine"]
+        G["github-pr-review<br/>adapter"] --> E
+        E --> D["Findings → Decision → Output"]
         C["Capabilities (optional depth)"] -.-> E
     end
     subgraph RELIABILITY["Reliability plane — checks that the review stays correct"]
