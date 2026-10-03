@@ -267,7 +267,7 @@ surfaces a score instead of suppressing. Bugbot and Copilot: unspecified
   LLM's review output.
 - **A live-reviewer benchmark** under
   [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/README.md)
-  over a ~180-fixture corpus ([`benchmark/corpus/`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/corpus/README.md)).
+  over a curated fixture corpus ([`benchmark/corpus/`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/corpus/README.md)).
   Metrics: [match criteria](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/match-criteria.md),
   missed/incorrect findings, severity accuracy, duplicate noise, and a
   [citation-existence check](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/citation-fidelity.md)
