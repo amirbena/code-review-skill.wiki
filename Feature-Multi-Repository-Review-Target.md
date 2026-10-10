@@ -135,6 +135,7 @@ together
 | [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
 | [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
 | [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
+| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
 | [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
 | [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
 | [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
