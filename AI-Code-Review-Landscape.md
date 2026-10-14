@@ -9,12 +9,16 @@ behavior, and
 is the permanent companion document.
 
 **What was re-verified when.** The `code-review-skill` column was
-re-checked against `main` at commit `0d5ec19` on 2026-10-14 (previous
-check: `554f8e2`, 2026-10-03; this update covers product-engine changes
-only, through release v1.77.0). Competitor
-facts were last fetched from vendor documentation on **2026-09-18** and
-were *not* re-fetched in this update — vendors change monthly, so
-re-verify against their current docs before relying on them.
+re-checked against `main` at commit `6df429b` on 2026-10-14 (previous
+check: `0d5ec19`; no packaged policy under `shared/` or `skills/` changed
+in between). Competitor facts are of **two ages**:
+
+- **Refreshed 2026-10-14** from official vendor documentation, for
+  *cross-repository context* (§2) and *specialist depth* (§12) only —
+  these are marked "(2026-10-14)" below.
+- **Unrefreshed — last fetched 2026-09-18** for everything else (all other
+  rows and sections). Those facts were *not* re-fetched; vendors change
+  monthly, so re-verify against current docs before relying on them.
 
 ## Summary
 
@@ -28,7 +32,7 @@ establish it.
 | Dimension | `code-review-skill` | Cursor Bugbot | Copilot code review | CodeRabbit | Qodo Merge | Greptile |
 |---|---|---|---|---|---|---|
 | 1. Review target | Contract — resolved base, fail-closed, P0 on mismatch | Documented — default base branch | `Not publicly specified` | Documented — incremental per push | Documented — per-commit trigger | `Not publicly specified` |
-| 2. Context | Contract — bounded expansion, typed authoritative/informational evidence, opt-in read-only sibling-repository evidence | Documented — rule files, similar code | Documented — instruction files, memory | Documented — definition/reference map | Documented — full-repo access, mined rules | Documented — codebase graph |
+| 2. Context | Contract — bounded expansion, typed authoritative/informational evidence, opt-in read-only cross-repository evidence | Documented — rule files, similar code; cross-repo `Not publicly specified` (2026-10-14) | Documented — instruction files, memory; analyzes "your entire repository"; cross-repo `Not publicly specified` (2026-10-14) | Documented — definition/reference map; **linked repositories** (2026-10-14) | Documented — full-repo access, mined rules; **cross-repo review, Beta** (2026-10-14) | Documented — codebase graph; **Repo Clusters** (2026-10-14) |
 | 3. Finding validation | Contract — gated observation→claim→evidence→disconfirmation, closed `confidence` field | `Not publicly specified` | Hallucination risk disclosed | Documented — judge model, generated checks | Documented — specialist agents + judge | Confidence score shown; filtering unspecified |
 | 4. Root cause and consolidation | Contract — shared-root-cause bar, required "affected locations" | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | Cross-agent dedup only | `Not publicly specified` |
 | 5. Placement | Contract — fix location first, inline-commentability last | Documented — "exact location" | `Not publicly specified` | Documented — specific span | Documented — file/line | Documented — inline at lines |
@@ -38,13 +42,14 @@ establish it.
 | 9. Re-review | Contract — SHA-based delta, stable finding identity and lifecycle | Verified — incremental | Documented — opt-in, duplicate risk disclosed | Verified — incremental | Documented — per-commit update | UI-level re-trigger only |
 | 10. Uncertainty | Contract — named fail-closed principle | `Not publicly specified` | Risk disclosed, no mitigation | Filtering step | Filtering step | Confidence score, not suppressed |
 | 11. Quality measurement | Contract tests + benchmark pipeline; no public accuracy number | Vendor claim — "resolution rate" | Vendor claim — no numbers | Vendor-promoted: F1 51.2% | Vendor benchmark: F1 60.1% | Vendor benchmark: 82% catch rate |
-| 12. Specialist depth | Contract — signal-triggered passes: deployment/infra, engineering design, dependency trees, code hygiene | Not compared in this update | Not compared in this update | Not compared in this update | Not compared in this update | Not compared in this update |
+| 12. Specialist depth | Contract — signal-triggered passes: deployment/infra, engineering design, dependency trees, code hygiene | Documented — path-scoped rules, incl. a TODO/FIXME example; IaC and design-doc review `Not publicly specified` (2026-10-14) | Documented — path-specific instruction files; IaC and design-doc review `Not publicly specified` (2026-10-14) | Documented — **built-in IaC/CI scanners** (Checkov on by default, Trivy, TFLint, Hadolint, actionlint, zizmor); security architecture review (beta); design-doc review `Not publicly specified` (2026-10-14) | Documented — Review Standards; IaC and design-doc review `Not publicly specified` (2026-10-14) | Documented — custom rules; IaC and design-doc review `Not publicly specified` (2026-10-14) |
 
 An explicit contract does not demonstrate better bug-detection accuracy:
 no head-to-head comparison between `code-review-skill` and any engine here
-exists (see §11). Row 12 was added for this repository's own changes; the
-competitor cells are deliberately left unresearched rather than guessed
-(see §12). Cursor Agent Review and Amazon Q Developer are omitted
+exists (see §11). Rows 2 and 12 competitor cells were refreshed on
+2026-10-14 from official documentation; "`Not publicly specified`" there
+means the vendor pages read do not describe the behavior, not that it is
+absent (see §2 and §12). Cursor Agent Review and Amazon Q Developer are omitted
 from the table (see the end of this page).
 
 ## Scope
@@ -66,7 +71,7 @@ question here: whether review reasoning is well specified and grounded.
 
 Labels: **Repository evidence** (a cited file in this repo), **Verified
 capability** and **Vendor claim** (vendor documentation, fetched
-2026-09-18), **Independent evidence** (third party, lower confidence), and
+2026-09-18, or 2026-10-14 where a cell says so), **Independent evidence** (third party, lower confidence), and
 **`Not publicly specified`**. No section ranks or scores engines.
 
 ## Review pipeline in this repository
@@ -147,6 +152,48 @@ mines commit history; Qodo reads the full repo and mines rules from PR
 history; Bugbot reads `.cursor/` rules; Copilot reads instruction files and
 memory (its "grounded in your repository" claim has no documented
 mechanism). None documents a reasoning-quality distinction.
+
+**Cross-repository context of other engines (verified 2026-10-14, official
+documentation).** Three engines document it, and they are further along on
+convenience than the opt-in extensions above:
+
+- **CodeRabbit** —
+  [Multi-Repo Analysis](https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md)
+  states it "can detect breaking changes, API mismatches, and dependency
+  issues that cross repository boundaries." Linked repositories are set in
+  `.coderabbit.yaml` (`knowledge_base.linked_repositories`, up to 20
+  entries, plan-dependent) or the web UI; automatic linking is documented as
+  Team plan and above. By default a linked repository is read at its default
+  branch; a PR description can name a branch or PR, and
+  `owner/repo@FULL_SHA` selects a fixed commit.
+- **Qodo Merge** —
+  [Cross-repo review](https://docs.qodo.ai/governance/cross-repo-code-review)
+  (marked Beta) says relationships are "discovered automatically by Qodo or
+  defined manually by your team," and a review runs when a PR modifies a
+  component a relationship covers. A breaking change yields a `Cross-repo`
+  finding that links to the affected lines in the related repository. The
+  page states no limits, plan, or pinning mechanism beyond defaulting to the
+  related repository's main branch and accepting a branch or PR link in the
+  PR description — those are `Not publicly specified`.
+- **Greptile** —
+  [Cross Repo Context](https://www.greptile.com/docs/code-review/cross-repo-context.md)
+  groups related repositories into a Repo Cluster (at least 2, up to 20 GB
+  total); Greptile "clones the other members read-only" as reviewer
+  context, and `context.repos` in `.greptile/config.json` is the per-repo
+  equivalent. The page does not say what the context is used to detect.
+- **Bugbot** and **Copilot code review** — the pages read describe
+  per-repository review (Copilot: "your entire repository"); a
+  cross-repository context feature is `Not publicly specified` there. That
+  is a documentation observation, not evidence of absence. (Bugbot's admin
+  API can enable the product across many repositories, which is
+  provisioning, not cross-repo context.)
+
+Where this repository differs is the *boundary model*, not the existence of
+the feature: the extensions above are explicit-grant or explicit-pin only
+(no automatic relationship discovery), and the external repository can
+never host a finding. Whether that is preferable depends on the team; the
+others' automatic linking is more convenient, and this page does not claim
+either catches more real breakages.
 
 ### 3. Candidate finding validation
 
@@ -334,9 +381,10 @@ to adjudicate between vendors.
 
 ### 12. Specialist depth
 
-Added 2026-10-14. This is not a dimension on which a comparison was
-researched: competitor cells in the table say so, and nothing below claims
-the other engines lack comparable behavior.
+Added 2026-10-14; competitor facts below verified from official
+documentation on 2026-10-14. "`Not publicly specified`" means the pages read
+do not describe the behavior; nothing below claims the other engines lack
+comparable behavior.
 
 **`code-review-skill`** — Beyond the base pass, four shared policies engage
 **conditionally and automatically** (no invocation option) in both Skills,
@@ -375,10 +423,52 @@ or name alone:
 All four reuse the existing severity, `confidence`, and Context-gap
 vocabulary; none adds a new severity or a new decision input.
 
-**Others** — Not researched here. Vendor documentation fetched on
-2026-09-18 describes path-based review instructions and linter/scanner
-integrations for some engines, but how any of them handle these four change
-types was not examined; treat that as unknown.
+**Others (verified 2026-10-14)** — The shape differs: other engines mostly
+offer user-configured rules and scanners, where these four are fixed,
+signal-triggered reasoning policies.
+
+- **Deployment and infrastructure** — **CodeRabbit** documents built-in
+  scanners: its [tool catalog](https://docs.coderabbit.ai/tools/list.md)
+  lists Checkov and Trivy (IaC, also applied to Kubernetes, Helm, and
+  Docker), TFLint (Terraform), Hadolint (Dockerfiles), and actionlint and
+  zizmor (GitHub Actions); [Checkov](https://docs.coderabbit.ai/tools/checkov.md)
+  "is enabled by default" and runs on files such as `.tf`, `.yaml`,
+  `.bicep`, and `Dockerfile`. This is deterministic scanner coverage this
+  repository does not bundle: the deployment policy reasons over the diff
+  plus unchanged files that define or consume the same names and settings,
+  and treats any validator output as evidence, never a verdict. No
+  Kubernetes-specific tool appears in CodeRabbit's catalog. For Bugbot,
+  Copilot, Qodo, and Greptile, the pages read do not describe
+  infrastructure-change review (Greptile's infrastructure pages concern
+  self-hosting Greptile itself) — `Not publicly specified`.
+- **Engineering design** — **CodeRabbit** documents a
+  [Security Architecture Review](https://docs.coderabbit.ai/security/architecture-review.md)
+  ("a security-first assessment of architecture-level changes in a pull
+  request"), labeled beta and available on the Advanced plan; it evaluates
+  "the reviewed diff using the codebase context available to CodeRabbit,"
+  and the page does not mention design documents or ADRs. Its
+  [Plan](https://docs.coderabbit.ai/plan) feature generates plans from
+  designs, which is not review of a design. Qodo's
+  [overview](https://docs.qodo.ai/code-review/overview) lists "Requirement
+  gaps" and "UX deviations" findings, which check a change against a linked
+  spec or design. Review of an HLD, ADR, or RFC inside the change is
+  `Not publicly specified` for all five.
+- **Dependency trees** — not examined for any competitor; unknown.
+- **Code hygiene and path-scoped rules** — **Bugbot**
+  ([docs](https://cursor.com/docs/bugbot)): `.cursor/BUGBOT.md` files and
+  glob-scoped rules; its example rule flags TODO/FIXME comments and asks
+  for an issue reference. **Copilot**
+  ([docs](https://docs.github.com/en/copilot/concepts/agents/code-review)):
+  path-specific `*.instructions.md` files under `.github/instructions/`.
+  **Qodo**: Review Standards built from the codebase, PR history, and
+  requirements. **Greptile**
+  ([custom rules](https://www.greptile.com/docs/how-greptile-works/custom-rules.md)):
+  rules that enforce an organization's practices on all pull requests.
+  CodeRabbit's path-scoped instructions were not re-read in this update.
+  These are
+  *user-configured* rule systems. This repository's hygiene pass is two
+  fixed, narrow checks with no configuration; neither model is shown here
+  to be more accurate.
 
 ## Where this repository states an explicit rule not found documented elsewhere
 
@@ -391,8 +481,13 @@ An observation about *documentation*, not about capability:
 - A single fail-closed principle applied across base resolution, context
   expansion, and runtime validation (§10).
 - Opt-in cross-repository evidence that is pinned or grant-bounded and can
-  never host a finding (§2).
+  never host a finding (§2). Cross-repository context itself is documented
+  by CodeRabbit, Qodo, and Greptile; only this boundary model is specific.
 - A "a change cannot accept its own design" rule for design documents (§12).
+- Signal-triggered specialist passes that reuse the existing severity and
+  Decision, rather than separate scanners or configured rules (§12) — an
+  architectural difference, not a coverage advantage: CodeRabbit documents
+  more built-in IaC scanners than this repository bundles.
 
 None of this shows `code-review-skill` catches more real bugs; no such
 comparison exists.
@@ -408,14 +503,21 @@ Treat earlier claims about it as stale.
 sharing its rules system. No methodology documentation distinct from
 Bugbot's was found; it remains `Not publicly specified`.
 
-## Sources (vendor docs fetched 2026-09-18, not re-fetched 2026-10-14)
+## Sources
+
+### Refreshed 2026-10-14 (official documentation, re-read before this update)
+
+- **Cross-repository context** — CodeRabbit [Multi-Repo Analysis](https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md); Qodo [Cross-repo review](https://docs.qodo.ai/governance/cross-repo-code-review); Greptile [Cross Repo Context](https://www.greptile.com/docs/code-review/cross-repo-context.md)
+- **Specialist depth** — CodeRabbit [tool catalog](https://docs.coderabbit.ai/tools/list.md), [Checkov](https://docs.coderabbit.ai/tools/checkov.md), [Security Architecture Review](https://docs.coderabbit.ai/security/architecture-review.md); Qodo [overview](https://docs.qodo.ai/code-review/overview); Bugbot [docs](https://cursor.com/docs/bugbot); Copilot [code review](https://docs.github.com/en/copilot/concepts/agents/code-review); Greptile [custom rules](https://www.greptile.com/docs/how-greptile-works/custom-rules.md)
+
+### Unrefreshed — vendor docs fetched 2026-09-18, not re-fetched
 
 - **Cursor Bugbot** — [docs](https://cursor.com/docs/bugbot), [building Bugbot](https://cursor.com/blog/building-bugbot)
 - **Copilot code review** — [how-to](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review), [responsible use](https://docs.github.com/en/copilot/responsible-use/code-review)
 - **CodeRabbit** — [auto-review](https://docs.coderabbit.ai/configuration/auto-review), [accurate reviews](https://www.coderabbit.ai/blog/how-coderabbit-delivers-accurate-ai-code-reviews-on-massive-codebases), [Martian benchmark](https://www.coderabbit.ai/blog/coderabbit-tops-martian-code-review-benchmark)
 - **Qodo Merge** — [docs](https://docs.qodo.ai/code-review), [review tool](https://docs.qodo.ai/qodo-documentation/qodo-merge/tools/tools-list/review), [benchmark](https://www.qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review/)
 - **Greptile** — [codebase graph](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context), [first PR review](https://www.greptile.com/docs/code-review/first-pr-review), [benchmarks](https://www.greptile.com/benchmarks)
-- **`code-review-skill`** — `main` at commit `0d5ec19` (2026-10-14); each claim cites its file.
+- **`code-review-skill`** — `main` at commit `6df429b` (2026-10-14); each claim cites its file.
 
 Claims sourced only through aggregators are lower-confidence — re-verify.
 
