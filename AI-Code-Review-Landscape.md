@@ -1,6 +1,6 @@
 # AI Code Review Landscape
 
-**Last updated: 2026-10-03.** A neutral comparison of how AI code-review
+**Last updated: 2026-10-14.** A neutral comparison of how AI code-review
 **engines** reason about and evaluate a change — not a ranking, a feature
 matrix, or marketing for `code-review-skill`. It is Wiki-only explanatory
 material; the repository is the canonical source for this project's
@@ -9,7 +9,9 @@ behavior, and
 is the permanent companion document.
 
 **What was re-verified when.** The `code-review-skill` column was
-re-checked against `main` at commit `554f8e2` on 2026-10-03. Competitor
+re-checked against `main` at commit `0d5ec19` on 2026-10-14 (previous
+check: `554f8e2`, 2026-10-03; this update covers product-engine changes
+only, through release v1.77.0). Competitor
 facts were last fetched from vendor documentation on **2026-09-18** and
 were *not* re-fetched in this update — vendors change monthly, so
 re-verify against their current docs before relying on them.
@@ -26,7 +28,7 @@ establish it.
 | Dimension | `code-review-skill` | Cursor Bugbot | Copilot code review | CodeRabbit | Qodo Merge | Greptile |
 |---|---|---|---|---|---|---|
 | 1. Review target | Contract — resolved base, fail-closed, P0 on mismatch | Documented — default base branch | `Not publicly specified` | Documented — incremental per push | Documented — per-commit trigger | `Not publicly specified` |
-| 2. Context | Contract — bounded expansion + typed authoritative/informational evidence | Documented — rule files, similar code | Documented — instruction files, memory | Documented — definition/reference map | Documented — full-repo access, mined rules | Documented — codebase graph |
+| 2. Context | Contract — bounded expansion, typed authoritative/informational evidence, opt-in read-only sibling-repository evidence | Documented — rule files, similar code | Documented — instruction files, memory | Documented — definition/reference map | Documented — full-repo access, mined rules | Documented — codebase graph |
 | 3. Finding validation | Contract — gated observation→claim→evidence→disconfirmation, closed `confidence` field | `Not publicly specified` | Hallucination risk disclosed | Documented — judge model, generated checks | Documented — specialist agents + judge | Confidence score shown; filtering unspecified |
 | 4. Root cause and consolidation | Contract — shared-root-cause bar, required "affected locations" | `Not publicly specified` | `Not publicly specified` | `Not publicly specified` | Cross-agent dedup only | `Not publicly specified` |
 | 5. Placement | Contract — fix location first, inline-commentability last | Documented — "exact location" | `Not publicly specified` | Documented — specific span | Documented — file/line | Documented — inline at lines |
@@ -36,10 +38,13 @@ establish it.
 | 9. Re-review | Contract — SHA-based delta, stable finding identity and lifecycle | Verified — incremental | Documented — opt-in, duplicate risk disclosed | Verified — incremental | Documented — per-commit update | UI-level re-trigger only |
 | 10. Uncertainty | Contract — named fail-closed principle | `Not publicly specified` | Risk disclosed, no mitigation | Filtering step | Filtering step | Confidence score, not suppressed |
 | 11. Quality measurement | Contract tests + benchmark pipeline; no public accuracy number | Vendor claim — "resolution rate" | Vendor claim — no numbers | Vendor-promoted: F1 51.2% | Vendor benchmark: F1 60.1% | Vendor benchmark: 82% catch rate |
+| 12. Specialist depth | Contract — signal-triggered passes: deployment/infra, engineering design, dependency trees, code hygiene | Not compared in this update | Not compared in this update | Not compared in this update | Not compared in this update | Not compared in this update |
 
 An explicit contract does not demonstrate better bug-detection accuracy:
 no head-to-head comparison between `code-review-skill` and any engine here
-exists (see §11). Cursor Agent Review and Amazon Q Developer are omitted
+exists (see §11). Row 12 was added for this repository's own changes; the
+competitor cells are deliberately left unresearched rather than guessed
+(see §12). Cursor Agent Review and Amazon Q Developer are omitted
 from the table (see the end of this page).
 
 ## Scope
@@ -69,7 +74,8 @@ capability** and **Vendor claim** (vendor documentation, fetched
 ```text
 Review target / base resolution   shared/policies/review-base-policy.md
   ↓
-Context reasoning                 repository-expansion.md, docs/review-context/
+Context reasoning                 repository-expansion.md, docs/review-context/,
+                                  workspace-sibling-context.md (opt-in)
   ↓
 Candidate finding validation      review-scope.md, docs/candidate-finding-validation/
   ↓
@@ -112,6 +118,28 @@ governs *reasoning quality*: every supplied item is typed as authoritative
 `repository_policy`) or informational (implementation feedback, history,
 pre-existing risk, informal discussion). Rule: context "never lowers the
 evidence bar."
+
+Three opt-in, read-only extensions reach *beyond* the Review Target when
+the caller explicitly authorizes them, and none changes severity, finding
+identity, or the Decision:
+
+- [Multi-repository Review Target](https://github.com/amirbena/code-review-skill/blob/main/docs/features/multi-repository-review-target.md)
+  — a caller-named list of local repositories reviewed as one target, each
+  finding anchored in its own repository.
+- [External contract context](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/policies/external-contract-context.md)
+  (`local-code-review` only) — a contract change can be checked against a
+  repository outside the target at an explicitly **pinned commit**, read
+  from the object database, bounded (20 files / 256 KiB each / 1 MiB total).
+  The external repository is evidence only; no finding is ever located in
+  it. If it is unavailable, the finding keeps `external-contract-unvalidated`
+  or `insufficient-context` and is never upgraded to a breakage claim.
+- [Workspace sibling context](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/workspace-sibling-context.md)
+  (both Skills) — with a caller-supplied workspace grant, one bounded
+  read of a sibling repository can resolve one specific unresolved
+  question before it becomes a Context gap or a question to the engineer.
+  Core rule: "Local evidence may nominate where to look; only the
+  caller-authorized workspace determines where the reviewer is allowed to
+  look." No grant, nothing loads.
 
 **Others** — All document context *availability*: Greptile's codebase
 graph is the most explicit; CodeRabbit maps definitions/references and
@@ -190,6 +218,9 @@ distinct named mechanism.
 | **P2 — Non-blocking** | Valid improvement that does not block: maintainability, localized design weakness. "Must not be used for cosmetic noise." |
 
 Emphatic wording ("must", "never") does not itself set severity.
+[Code hygiene](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/code-hygiene.md)
+observations (§12) sit outside this scale: severity-less by default, at
+most 3, never counted toward the Decision, and never P0 or P1.
 
 **Others** — Greptile publishes its own P0/P1/P2 with stated meanings
 (coincidental naming overlap, not a shared standard). Qodo has a 1–5 effort
@@ -301,6 +332,54 @@ Independent benchmarks (e.g. an OpenSSF CVE benchmark) report generally
 lower numbers than vendor figures; they are lower-confidence and aren't used
 to adjudicate between vendors.
 
+### 12. Specialist depth
+
+Added 2026-10-14. This is not a dimension on which a comparison was
+researched: competitor cells in the table say so, and nothing below claims
+the other engines lack comparable behavior.
+
+**`code-review-skill`** — Beyond the base pass, four shared policies engage
+**conditionally and automatically** (no invocation option) in both Skills,
+and only on a behavioral signal in the change — never on a file type, path,
+or name alone:
+
+- [`deployment-infrastructure-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/deployment-infrastructure-deepening.md)
+  — for changes to how an application is deployed or run (Kubernetes, Helm,
+  Argo CD, Docker, Terraform, Jenkins, GitHub Actions). It reasons about the
+  diff together with the unchanged files that define or consume the same
+  names, ports, keys, and settings. Supplied validation output (such as a
+  `terraform plan`) is accepted only when recognizably complete and tied to
+  Base/Head; otherwise it is a Context gap, and it can support a finding but
+  never make it `confirmed` alone. Running a validator is optional and gated
+  by the runtime-validation boundary. It does not guarantee a deployment
+  succeeds.
+- [`engineering-design-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/engineering-design-deepening.md)
+  — for HLDs, ADRs, RFCs, and design docs in the change. It checks whether
+  the proposed mechanism can do what it claims, whether statements about
+  existing code are true, and whether design and code agree. A statement is
+  an *accepted decision* only when something outside the change says so; a
+  document the change itself marks "Accepted" is still a proposal. There is
+  no approval or readiness verdict.
+- [`dependency-tree-inspection.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/dependency-tree-inspection.md)
+  — opt-in. When a change alters what resolves (for example a BOM bump), the
+  build tool's own Base and Head dependency trees can be used as evidence,
+  either run with user approval where execution policy allows, or supplied
+  by the user. Missing or mismatched output is a Context gap, never a clean
+  tree and never a finding.
+- [`code-hygiene.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/code-hygiene.md)
+  — two narrow checks on touched lines: obsolete, redundant, or
+  uninformative issue-tracker references in comments, and variable names that
+  hide intent where the code supports exactly one clearer name. Default
+  output is a severity-less observation outside the Decision.
+
+All four reuse the existing severity, `confidence`, and Context-gap
+vocabulary; none adds a new severity or a new decision input.
+
+**Others** — Not researched here. Vendor documentation fetched on
+2026-09-18 describes path-based review instructions and linter/scanner
+integrations for some engines, but how any of them handle these four change
+types was not examined; treat that as unknown.
+
 ## Where this repository states an explicit rule not found documented elsewhere
 
 An observation about *documentation*, not about capability:
@@ -311,6 +390,9 @@ An observation about *documentation*, not about capability:
 - A closed `confidence` field documented as "never a probability score" (§3).
 - A single fail-closed principle applied across base resolution, context
   expansion, and runtime validation (§10).
+- Opt-in cross-repository evidence that is pinned or grant-bounded and can
+  never host a finding (§2).
+- A "a change cannot accept its own design" rule for design documents (§12).
 
 None of this shows `code-review-skill` catches more real bugs; no such
 comparison exists.
@@ -326,14 +408,14 @@ Treat earlier claims about it as stale.
 sharing its rules system. No methodology documentation distinct from
 Bugbot's was found; it remains `Not publicly specified`.
 
-## Sources (vendor docs fetched 2026-09-18)
+## Sources (vendor docs fetched 2026-09-18, not re-fetched 2026-10-14)
 
 - **Cursor Bugbot** — [docs](https://cursor.com/docs/bugbot), [building Bugbot](https://cursor.com/blog/building-bugbot)
 - **Copilot code review** — [how-to](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review), [responsible use](https://docs.github.com/en/copilot/responsible-use/code-review)
 - **CodeRabbit** — [auto-review](https://docs.coderabbit.ai/configuration/auto-review), [accurate reviews](https://www.coderabbit.ai/blog/how-coderabbit-delivers-accurate-ai-code-reviews-on-massive-codebases), [Martian benchmark](https://www.coderabbit.ai/blog/coderabbit-tops-martian-code-review-benchmark)
 - **Qodo Merge** — [docs](https://docs.qodo.ai/code-review), [review tool](https://docs.qodo.ai/qodo-documentation/qodo-merge/tools/tools-list/review), [benchmark](https://www.qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review/)
 - **Greptile** — [codebase graph](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context), [first PR review](https://www.greptile.com/docs/code-review/first-pr-review), [benchmarks](https://www.greptile.com/benchmarks)
-- **`code-review-skill`** — `main` at commit `554f8e2` (2026-10-03); each claim cites its file.
+- **`code-review-skill`** — `main` at commit `0d5ec19` (2026-10-14); each claim cites its file.
 
 Claims sourced only through aggregators are lower-confidence — re-verify.
 
