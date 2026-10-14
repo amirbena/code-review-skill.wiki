@@ -46,16 +46,33 @@ Pulumi, CloudFormation, GitLab CI) get the normal review only.
   output, names the target, identifies its Base or Head commit, and is
   complete. Otherwise it is a Context gap, never a clean result. Supplied
   output can support a finding but cannot by itself make it `confirmed`.
-- **Optional execution** of a validation command happens only through the
-  existing execution rules: an exact command, inside a verified isolation
-  boundary or under your explicit trusted-host authorization. Commands that
-  need cloud, cluster, registry, or state credentials, or that would change
-  infrastructure (`apply`, `sync`, `push`, `install`), are never run.
+- **DevOps validation tools are optional.** Running a tool such as
+  `terraform validate` or `helm template` is never required, and the review
+  never waits on it. A tool runs only when it is permitted and safe: the
+  command is the exact one your repository declares, it passes the usual
+  safety checks, and it runs inside a verified isolation boundary. Being
+  installed is not enough, and a command is never allowed or blocked just
+  because of its name.
+- **Not every safe command needs your opt-in.** When the environment already
+  provides a verified sandbox, a safe command can run without any extra
+  approval from you. Explicit trusted-host authorization (for your current
+  invocation only) is needed only when no sandbox is available and you want
+  the command to run on your own machine.
+- **Never run: infrastructure-mutating commands.** `apply`, `sync`, `push`,
+  `install`, and `upgrade` without a dry run are prohibited. Commands that
+  depend on secrets, credentials, or external services are skipped under the
+  same safety checks. The review stays read-only.
+- **When a tool can't run**, static review continues and the review says so:
+  the Validation section records the command as skipped or unavailable with
+  the reason, never as a pass. A Context gap is added only when the missing
+  evidence matters to a deployment concern the review actually raised; it is
+  not added for every skipped command.
 - **Local vs GitHub API-only.** `local-code-review` and repository-backed
   `github-pr-review` can use repository context and your supplied output.
   In the default API-only `github-pr-review` mode only the changed files are
-  available and nothing can be executed; a concern that needs an unreachable
-  file becomes a Context gap.
+  available and **no tool can be executed**; a concern that needs an
+  unreachable file becomes a Context gap. You can still supply validation
+  output for the review to check.
 - **Context gaps.** When a concern needs unavailable evidence, the review says
   what is missing and what command or output would resolve it. A gap is never
   a finding, never raises severity, and never changes the Decision.
