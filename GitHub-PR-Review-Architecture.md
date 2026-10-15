@@ -46,8 +46,12 @@ submitted; if the PR moved, nothing is published and the review is treated as
 stale, so a verdict is never attached to code it did not examine.
 
 **Review authority.** The Skill resolves who is reviewing and whether they
-may act. Self-review is allowed — the analysis runs in full — but a formal
-approval on one's own work is withheld.
+may act. Self-review is allowed — the analysis runs in full and a verdict is
+reported — but no formal `APPROVE` / `REQUEST_CHANGES` event is ever
+submitted on one's own work (an informational `COMMENT` may be). This holds
+for the author's alternate accounts, bots, GitHub Apps, and nested agents
+too: reviewer independence is authority separation, not a different
+username.
 
 **PASSIVE / SEMI / ACTIVE.** Publication is a separate decision from
 analysis:
@@ -56,10 +60,13 @@ analysis:
 |---|---|
 | `PASSIVE` (default) | Return a report; write nothing to GitHub |
 | `SEMI` | Show what *would* be published; write nothing |
-| `ACTIVE` | Publish, if authority, independence, permission, and HEAD all check out |
+| `ACTIVE` | Publish, if self-review, independence, permission, and HEAD checks all pass |
 
-An unclear request fails closed to not publishing. A verdict is not itself a
-GitHub event, and approving a PR is not authority to merge. See
+An explicit `ACTIVE` request is itself sufficient authorization to publish:
+no second activation phrase or out-of-band signal is needed. The self-review
+boundary, reviewer independence, GitHub permission, and HEAD freshness still
+apply. An unclear request fails closed to not publishing. A verdict is not
+itself a GitHub event, and approving a PR is not authority to merge. See
 [[Feature-GitHub-Publication-and-Authorization]].
 
 **Prior-review evidence.** Earlier reviews and comments on the PR are
@@ -67,7 +74,7 @@ classified (still relevant, resolved, stale, duplicate, settled, speculative)
 and used as evidence. When prior reviewed state exists, a re-review can be
 limited to what changed since. See [[Feature-Delta-Re-Review]]. A PR whose
 base is another open PR is treated as one layer of a stack, scoped to its own
-changes.
+changes; the lower stack is read-only context.
 
 **Optional checkout.** The Skill can materialize an isolated, read-only
 checkout at the reviewed SHA for deeper context. It is context only: no code
@@ -76,8 +83,12 @@ it fails, an optional checkout degrades visibly to API-only; a required one
 yields `REVIEW INCOMPLETE`.
 
 **Parallel workers (optional).** Independent review dimensions may run as
-read-only workers over the same snapshot. They return candidate findings
-only; one aggregator reconciles them and derives the single decision.
+read-only workers over the same snapshot, only when the runtime reliably
+supports it; sequential review is always the fallback and must reach the same
+findings and decision. Workers return candidate findings only and hold no
+publication authority; one aggregator reconciles them and derives the single
+decision. A missing required dimension yields `REVIEW INCOMPLETE`, never
+`REVIEW CLEAN`.
 
 **Reviewer Brief.** A private summary for the human caller, composed *after*
 the findings and decision are final. It is never an input to the GitHub
@@ -91,10 +102,12 @@ See [[Feature-GitHub-Merge-Enforcement]].
 ## Where it joins the shared engine
 
 The Review Target, context, and prior evidence enter the same engine as in
-local mode, and the same severity, coverage, and mechanical decision come out.
-Only the labels differ: `Approve` / `Request Changes` here, versus
-`REVIEW CLEAN` / `CHANGES REQUIRED` locally. An incomplete review is
-`REVIEW INCOMPLETE` in both.
+local mode, and the same severity, coverage, and mechanical decision come out:
+`REVIEW CLEAN`, `CHANGES REQUIRED`, or `REVIEW INCOMPLETE` in both modes. What
+differs is delivery: here a clean result may become a submitted `APPROVE` and a
+blocking one a `REQUEST_CHANGES` event, only when `ACTIVE` publication and
+every guard above allow it. A withheld event is reported with its reason, and
+a clean result with a withheld approval is never reported as "approved".
 
 ## Canonical references
 

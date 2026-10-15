@@ -45,6 +45,13 @@ evidence shows, not what kind of file changed. See
 [`specialist-depth.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/specialist-depth.md),
 "Activation: evidence-driven, never routed," for the worked contrasts.
 
+Loading is **fail-closed**: the activation predicate is decidable from
+material base reasoning already produces, and if evaluating it is unclear,
+incomplete, or fails, the specialist-depth policies load anyway. Ambiguity
+resolves to load, never to skip. Not loading never narrows base reasoning;
+it only changes when the deepening policies are consulted
+(`specialist-depth.md`, "Conditional loading: fail-closed").
+
 ## Composition: 0..N capabilities, one review
 
 A review may require zero, one, or several deepening capabilities. When
@@ -95,15 +102,17 @@ Use **specialist depth**, **specialist-depth capability**,
 **domain-specific deepening**, or **adaptive deepening**. Avoid
 "selectable review profile," "selected profile," or "reviewer persona" —
 there is no user-facing selector, no persistent activation state, and no
-independent per-capability verdict. ("Profile" still appears as a literal
-historical name in a few existing paths; that is not the same claim.)
+independent per-capability verdict. ("Profile" still appears literally in
+a few existing paths; that is not the same claim.)
 
 ## The implemented capabilities
 
-Five domain-specific deepening capabilities exist in the repository
-today, each a concrete depth owner for one dimension
+Seven domain-specific deepening capabilities are implemented, each a
+concrete depth owner for one dimension
 [`review-scope.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-scope.md)
-already requires base reasoning to consider unconditionally:
+already requires base reasoning to consider unconditionally. Six have their
+own policy file under `shared/policies/`; dependency / supply chain is owned
+by a section of `review-scope.md`:
 
 | Capability | Deepens | Canonical policy |
 |---|---|---|
@@ -111,19 +120,22 @@ already requires base reasoning to consider unconditionally:
 | Distributed Systems | Concurrency / distributed-system semantics | [`distributed-systems-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/distributed-systems-deepening.md) |
 | Database / Migration | Data / persistence, schema-evolution and migration risk | [`database-migration-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/database-migration-deepening.md) |
 | Performance | Performance / scale concerns | [`performance-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/performance-deepening.md) |
-| Dependency / Supply Chain | Infrastructure / deployment — manifest, lockfile, base-image, and CI-action changes | [`review-scope.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-scope.md#dependency--supply-chain-deepening-review), "Dependency / supply-chain deepening review" |
+| Deployment / Infrastructure | Infrastructure / deployment concerns in Kubernetes, Helm, Argo CD, Docker, Terraform, Jenkins, and GitHub Actions configuration (other technologies receive base reasoning only) | [`deployment-infrastructure-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/deployment-infrastructure-deepening.md); see [[Feature-Deployment-and-Infrastructure-Review]] |
+| Engineering Design | Design content (HLD, ADR, RFC, design doc) that the reviewed change adds or modifies, once base reasoning finds the proposed behavior implicates a dimension; distinguishes a proposal from an accepted decision. It is not a design-approval workflow | [`engineering-design-deepening.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/engineering-design-deepening.md); see [[Feature-Engineering-Design-Review]] |
+| Dependency / Supply Chain | Infrastructure / deployment: manifest, lockfile, base-image, and CI-action changes. An opt-in dependency-tree inspection supplements it | [`review-scope.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/review-scope.md#dependency--supply-chain-deepening-review), "Dependency / supply-chain deepening review"; [`dependency-tree-inspection.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/dependency-tree-inspection.md); see [[Feature-Dependency-Tree-Inspection]] |
 
 Each follows the identical shape: it never decides whether its dimension
 is considered at all (base reasoning always does that); it only decides
 whether the evidence already gathered justifies tracing further than the
 base pass affords. None is a generic linter, a CVE/SAST scanner, or a
-vulnerability feed — each states explicitly what it does not replace in
-its own policy file. This list reflects what has actually landed; it is
-not a ceiling on what could be added later, and this page will drift the
-moment a new one lands unless updated alongside it — see
-[[Repository-Documentation-Map]].
+vulnerability feed; each states explicitly what it does not replace in
+its own policy file. The `specialist-depth` capability manifest
+([`capabilities/specialist-depth/capability.yaml`](https://github.com/amirbena/code-review-skill/blob/main/capabilities/specialist-depth/capability.yaml))
+lists the composing policy files and the benchmark corpora that exercise
+them. This table is a snapshot; the manifest and `review-scope.md` are the
+authority (see [[Repository-Documentation-Map]]).
 
-## Benchmark coverage (#85)
+## Benchmark coverage
 
 A dedicated benchmark sub-corpus —
 [`benchmark/corpus/specialist-depth-composition/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark/corpus/specialist-depth-composition) —
@@ -152,47 +164,3 @@ specialist selector. The host reviewer performs the deeper reasoning
 itself, under this contract.
 
 **Capabilities in general:** [[Capabilities]].
-
----
-
-## Wiki Page Map
-
-| Page | What it covers |
-|---|---|
-| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
-| [[Getting-Started]] | First steps to package and run either Skill. |
-| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
-| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
-| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
-| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
-| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
-| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
-| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
-| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
-| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
-| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
-| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
-| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
-| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
-| [[Feature-Dependency-Tree-Inspection]] | How a review can use your build tool's own Base and Head dependency tree as evidence, and why bad output is a gap, never a finding. |
-| [[Feature-Deployment-and-Infrastructure-Review]] | How a review goes deeper on deployment and infrastructure changes, what evidence it uses, and why it never guarantees deployment success. |
-| [[Feature-Engineering-Design-Review]] | How a review examines design documents (HLD, ADR, RFC) in a change: proposal versus accepted decision, the evidence a design finding needs, and why missing information is never a finding. |
-| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
-| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
-| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
-| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
-| [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
-| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
-| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
-| [[Feature-Rendered-UI-Inspection]] | How a review can look at the actually rendered page for a UI change, what it may ask you, and what it never does. |
-| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
-| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
-| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
-| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
-| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
-| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
-| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
-| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
-| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project against other AI code-review products. |
-| [[FAQ]] | Short, practical answers to common questions. |

@@ -70,8 +70,11 @@ push, or change anything on GitHub. It also does not keep state between
 invocations. A command may be run as validation evidence only under the
 narrow rules in [[Feature-Runtime-Validation-Evidence]].
 
-**What it does not have.** No temporary checkout, no parallel workers, no
-inline comments or approval events — those belong to the GitHub adapter.
+**What it does not have.** No temporary checkout, no parallel workers (it is
+a single bounded invocation with no worker fan-out), no inline comments or
+approval events — those belong to the GitHub adapter. If another Code Review
+Agent already owns the same branch/scope it returns `REVIEW ALREADY OWNED`
+instead of starting a competing review.
 
 ## Where it joins the shared engine
 

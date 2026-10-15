@@ -64,15 +64,28 @@ run is never authorization to run it again. Canonical:
 - **`human_review_output`** (default `false`, natural language, no flag) —
   a concise senior-engineer voice for the summary only. See
   [`docs/features/human-review-output.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/human-review-output.md).
+- **`structured_review_result`** (default `false`) — appends one
+  schema-versioned machine-readable JSON result after the unchanged human
+  report. Output-only.
 - **2 or more local repository roots** (no flag, natural language) —
   composes them into one combined Review Target instead of reviewing a
   single repository. See [[Feature-Multi-Repository-Review-Target]].
+- **Design reference, external contract context, workspace root** — each
+  must be supplied explicitly in the current invocation (never discovered
+  from repository content) and is used only as read-only evidence: a design
+  (typically Figma) for rendered inspection, a local repository path plus
+  pinned revision for compatibility evidence, and one granted directory so a
+  question can be resolved from a sibling repository's committed `HEAD`. None
+  becomes a Review Target. See [[Feature-Rendered-UI-Inspection]] and
+  [[Feature-Relationship-Aware-Context]].
 
 ## What you get back
 
 One structured report: a Result line, what changed, optional context
 sections, Findings (P0/P1/P2, omitted when empty), and a mechanically
-derived `REVIEW CLEAN` / `CHANGES REQUIRED` decision. Machine detail
+derived `REVIEW CLEAN` / `CHANGES REQUIRED` decision (or
+`REVIEW INCOMPLETE` when coverage could not be completed — an unfinished
+review never renders as clean). Machine detail
 (SHAs, per-category counts) sits in a trailing metadata block, never
 ahead of the human-facing review. Full shape:
 [`templates/local-review-report.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/templates/local-review-report.md).
@@ -96,6 +109,8 @@ to opt out — see
 - Never touches GitHub, even when a PR reference is supplied — reading
   PR context is read-only and never becomes publication.
 - Never assumes a prior approval covers this invocation.
+- Never launches a competing review: if another Code Review Agent already
+  owns the same local branch/scope, it returns `REVIEW ALREADY OWNED`.
 - Ships no "max loop" or re-review-count setting — that's an
   orchestration concern outside the Skill.
 
@@ -123,46 +138,3 @@ At-a-glance pages for capabilities this Skill supports:
 is the normative entry point; this guide only summarizes it.
 
 **How it is built:** [[Local-Code-Review-Architecture]].
-
----
-
-## Wiki Page Map
-
-| Page | What it covers |
-|---|---|
-| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
-| [[Getting-Started]] | First steps to package and run either Skill. |
-| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
-| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
-| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
-| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
-| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
-| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
-| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
-| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
-| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
-| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
-| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
-| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
-| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
-| [[Feature-Dependency-Tree-Inspection]] | How a review can use your build tool's own Base and Head dependency tree as evidence, and why bad output is a gap, never a finding. |
-| [[Feature-Deployment-and-Infrastructure-Review]] | How a review goes deeper on deployment and infrastructure changes, what evidence it uses, and why it never guarantees deployment success. |
-| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
-| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
-| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
-| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
-| [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
-| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
-| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
-| [[Feature-Rendered-UI-Inspection]] | How a review can look at the actually rendered page for a UI change, what it may ask you, and what it never does. |
-| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
-| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
-| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
-| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
-| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
-| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
-| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
-| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
-| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project against other AI code-review products. |
-| [[FAQ]] | Short, practical answers to common questions. |

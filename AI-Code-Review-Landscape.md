@@ -1,24 +1,25 @@
 # AI Code Review Landscape
 
-**Last updated: 2026-10-14.** A neutral comparison of how AI code-review
-**engines** reason about and evaluate a change — not a ranking, a feature
-matrix, or marketing for `code-review-skill`. It is Wiki-only explanatory
-material; the repository is the canonical source for this project's
-behavior, and
+**Dated snapshot — competitor research as of 2026-10-14 (older for some
+rows, see below).** A neutral comparison of how AI code-review **engines**
+reason about and evaluate a change — not a ranking, a feature matrix, or
+marketing for `code-review-skill`. It is Wiki-only explanatory material; the
+repository is the canonical source for this project's behavior, and
 [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md)
 is the permanent companion document.
 
-**What was re-verified when.** The `code-review-skill` column was
-re-checked against `main` at commit `6df429b` on 2026-10-14 (previous
-check: `0d5ec19`; no packaged policy under `shared/` or `skills/` changed
-in between). Competitor facts are of **two ages**:
+**How to read the facts here.**
 
-- **Refreshed 2026-10-14** from official vendor documentation, for
-  *cross-repository context* (§2) and *specialist depth* (§12) only —
-  these are marked "(2026-10-14)" below.
-- **Unrefreshed — last fetched 2026-09-18** for everything else (all other
-  rows and sections). Those facts were *not* re-fetched; vendors change
-  monthly, so re-verify against current docs before relying on them.
+- **This project's column** is checked against the repository's `main`
+  branch; each claim links the policy file that states it, and that file is
+  authoritative if the two ever differ.
+- **Competitor facts** come from the vendors' own cited documentation and
+  marketing, read on the dates below. They were not independently tested,
+  and vendors change their products often, so they may be out of date.
+  Re-verify against current vendor documentation before relying on them.
+  - Read on **2026-10-14**: *cross-repository context* (§2) and *specialist
+    depth* (§12) — marked "(2026-10-14)" below.
+  - Read on **2026-09-18**: everything else (all other rows and sections).
 
 ## Summary
 
@@ -46,8 +47,8 @@ establish it.
 
 An explicit contract does not demonstrate better bug-detection accuracy:
 no head-to-head comparison between `code-review-skill` and any engine here
-exists (see §11). Rows 2 and 12 competitor cells were refreshed on
-2026-10-14 from official documentation; "`Not publicly specified`" there
+exists (see §11). Rows 2 and 12 competitor cells were read from official
+documentation on 2026-10-14; "`Not publicly specified`" there
 means the vendor pages read do not describe the behavior, not that it is
 absent (see §2 and §12). Cursor Agent Review and Amazon Q Developer are omitted
 from the table (see the end of this page).
@@ -245,9 +246,10 @@ and fix locations diverge.
 ### 6. Evidence grounding
 
 **`code-review-skill`** — Findings must be attributable to code evidence
-([`evidence.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/evidence.md)). "Informational sources
-cannot create findings," and severity is "never imported from a source's
-wording."
+([`evidence.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/evidence.md)), and the
+[contextual-evidence model](https://github.com/amirbena/code-review-skill/blob/main/docs/review-context/contextual-evidence-model.md)
+adds that "informational sources cannot create findings" and that severity
+is "never imported from a source's wording."
 
 **Others** — CodeRabbit (vendor claim) says reviews carry "receipts":
 reasoning plus linter, scanner, or generated-check output. The rest have no
@@ -260,9 +262,9 @@ distinct named mechanism.
 
 | Level | Meaning |
 |---|---|
-| **P0 — Blocking** | Unsafe to merge: serious vulnerability, destructive data loss, critical correctness failure. "Should be rare and strongly evidence-backed." |
+| **P0 — Blocking** | Unsafe to merge: serious vulnerability, destructive data loss, critical correctness failure. "should be rare and strongly evidence-backed." |
 | **P1 — Blocking** | Should normally be fixed before approval: functional bug, meaningful regression, contract violation, missing test around changed behavior. |
-| **P2 — Non-blocking** | Valid improvement that does not block: maintainability, localized design weakness. "Must not be used for cosmetic noise." |
+| **P2 — Non-blocking** | Valid improvement that does not block: maintainability, localized design weakness. "must not be used for cosmetic noise." |
 
 Emphatic wording ("must", "never") does not itself set severity.
 [Code hygiene](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/code-hygiene.md)
@@ -349,11 +351,11 @@ surfaces a score instead of suppressing. Bugbot and Copilot: unspecified
   Metrics: [match criteria](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/match-criteria.md),
   missed/incorrect findings, severity accuracy, duplicate noise, and a
   [citation-existence check](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/citation-fidelity.md)
-  for fabricated files, lines, or symbols. Execution is Class 2
-  (maintainer-scheduled Claude Cloud Routines, sentinel and comprehensive
+  for fabricated files, lines, or symbols. Execution runs
+  in maintainer-scheduled Claude Cloud Routines (sentinel and comprehensive
   lanes; [`cloud-routine-integration.md`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/cloud-routine-integration.md))
-  and never a contributor or merge prerequisite. Class 1 (automatic,
-  repository-triggered) is documented as unprovisioned and not pursued.
+  and never a contributor or merge prerequisite. No automatic,
+  repository-triggered benchmark runtime is provisioned.
   The run seals a result record; a separate publication-only workflow
   ([`publication-cli.md`](https://github.com/amirbena/code-review-skill/blob/main/runtime_platform/benchmark/publication-cli.md))
   reconciles it into GitHub issues, and a watchdog flags missed runs.
@@ -381,8 +383,8 @@ to adjudicate between vendors.
 
 ### 12. Specialist depth
 
-Added 2026-10-14; competitor facts below verified from official
-documentation on 2026-10-14. "`Not publicly specified`" means the pages read
+Competitor facts below come from official documentation read on
+2026-10-14. "`Not publicly specified`" means the pages read
 do not describe the behavior; nothing below claims the other engines lack
 comparable behavior.
 
@@ -483,7 +485,9 @@ An observation about *documentation*, not about capability:
 - Opt-in cross-repository evidence that is pinned or grant-bounded and can
   never host a finding (§2). Cross-repository context itself is documented
   by CodeRabbit, Qodo, and Greptile; only this boundary model is specific.
-- A "a change cannot accept its own design" rule for design documents (§12).
+- A rule that a change cannot accept its own design: a design statement
+  counts as an accepted decision only when something outside the change says
+  so (§12).
 - Signal-triggered specialist passes that reuse the existing severity and
   Decision, rather than separate scanners or configured rules (§12) — an
   architectural difference, not a coverage advantage: CodeRabbit documents
@@ -505,61 +509,18 @@ Bugbot's was found; it remains `Not publicly specified`.
 
 ## Sources
 
-### Refreshed 2026-10-14 (official documentation, re-read before this update)
+### Read 2026-10-14 (official vendor documentation)
 
 - **Cross-repository context** — CodeRabbit [Multi-Repo Analysis](https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md); Qodo [Cross-repo review](https://docs.qodo.ai/governance/cross-repo-code-review); Greptile [Cross Repo Context](https://www.greptile.com/docs/code-review/cross-repo-context.md)
 - **Specialist depth** — CodeRabbit [tool catalog](https://docs.coderabbit.ai/tools/list.md), [Checkov](https://docs.coderabbit.ai/tools/checkov.md), [Security Architecture Review](https://docs.coderabbit.ai/security/architecture-review.md); Qodo [overview](https://docs.qodo.ai/code-review/overview); Bugbot [docs](https://cursor.com/docs/bugbot); Copilot [code review](https://docs.github.com/en/copilot/concepts/agents/code-review); Greptile [custom rules](https://www.greptile.com/docs/how-greptile-works/custom-rules.md)
 
-### Unrefreshed — vendor docs fetched 2026-09-18, not re-fetched
+### Read 2026-09-18 (vendor documentation, not re-read since)
 
 - **Cursor Bugbot** — [docs](https://cursor.com/docs/bugbot), [building Bugbot](https://cursor.com/blog/building-bugbot)
 - **Copilot code review** — [how-to](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review), [responsible use](https://docs.github.com/en/copilot/responsible-use/code-review)
 - **CodeRabbit** — [auto-review](https://docs.coderabbit.ai/configuration/auto-review), [accurate reviews](https://www.coderabbit.ai/blog/how-coderabbit-delivers-accurate-ai-code-reviews-on-massive-codebases), [Martian benchmark](https://www.coderabbit.ai/blog/coderabbit-tops-martian-code-review-benchmark)
 - **Qodo Merge** — [docs](https://docs.qodo.ai/code-review), [review tool](https://docs.qodo.ai/qodo-documentation/qodo-merge/tools/tools-list/review), [benchmark](https://www.qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review/)
 - **Greptile** — [codebase graph](https://www.greptile.com/docs/how-greptile-works/graph-based-codebase-context), [first PR review](https://www.greptile.com/docs/code-review/first-pr-review), [benchmarks](https://www.greptile.com/benchmarks)
-- **`code-review-skill`** — `main` at commit `6df429b` (2026-10-14); each claim cites its file.
+- **`code-review-skill`** — the repository's `main` branch; each claim cites its file.
 
 Claims sourced only through aggregators are lower-confidence — re-verify.
-
----
-
-## Wiki Page Map
-
-| Page | What it covers |
-|---|---|
-| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
-| [[Getting-Started]] | First steps to package and run either Skill. |
-| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
-| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
-| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
-| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
-| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
-| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
-| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
-| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
-| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
-| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
-| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
-| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
-| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
-| [[Feature-Dependency-Tree-Inspection]] | How a review can use your build tool's own Base and Head dependency tree as evidence, and why bad output is a gap, never a finding. |
-| [[Feature-Deployment-and-Infrastructure-Review]] | How a review goes deeper on deployment and infrastructure changes, what evidence it uses, and why it never guarantees deployment success. |
-| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
-| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
-| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
-| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
-| [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
-| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
-| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
-| [[Feature-Rendered-UI-Inspection]] | How a review can look at the actually rendered page for a UI change, what it may ask you, and what it never does. |
-| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
-| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
-| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
-| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
-| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
-| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
-| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
-| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
-| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project's review engine and methodology against other AI code-review engines. |
-| [[FAQ]] | Short, practical answers to common questions. |

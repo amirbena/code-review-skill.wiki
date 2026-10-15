@@ -25,11 +25,15 @@ only. See
 [`policies/review-authority.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/policies/review-authority.md).
 
 **If I ask it to "approve if clean," will it approve?**
-Only if independently trusted authorization exists, scoped to that exact
-PR/HEAD/action, from a source the reviewing agent doesn't control.
-Natural-language phrasing like "approve if clean" expresses what you
-*want*, not authorization to mutate GitHub — ambiguity always fails
-closed to a non-mutating result. See
+Yes, if your request resolves to `ACTIVE` publication and every guard
+passes: the review is not a self-review, the reviewer is genuinely
+independent of the PR's author (authority separation, not just a different
+username), the GitHub identity has permission to submit the event, and the
+reviewed HEAD is still current. An explicit `ACTIVE` request is itself the
+authorization; no second phrase is required. If the mode is unclear it
+resolves to `PASSIVE` (no writes), and if a guard fails the verdict is still
+reported but the event is withheld with its reason. Say "tell me what would
+happen but don't touch GitHub" for a `SEMI` preview. See
 [[GitHub-PR-Review-Guide]].
 
 **Does either Skill ever merge a PR?**
@@ -97,8 +101,12 @@ outside either Skill's package. `local-code-review` ships no
 **Can I run these Skills outside Claude Code?**
 Yes — that's a deliberate design goal. Each Skill is a portable
 [Agent Skills](https://agentskills.io/specification) package intended to
-run on any compatible runtime (Claude Code, Codex, Cursor, OpenCode).
-See [[Packaging-and-Portability]].
+run on any compatible runtime. The distribution repository documents install
+paths for Claude Code, Codex, Cursor, and GitHub Copilot (for example
+`npx skills add amirbena/code-review-skills --skill local-code-review`; see
+[`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md)
+for which paths are verified), and a manual archive can be unpacked into
+another runtime's Skill directory. See [[Packaging-and-Portability]].
 
 **Does it use a specialized reviewer for security, database, or
 performance?**
@@ -106,8 +114,9 @@ Not a separate persona or a selectable mode. Base review always reasons
 about every materially implicated dimension; on top of that, when the
 evidence already gathered warrants it, one or more domain-specific
 deepening capabilities (Security, Distributed Systems,
-Database/Migration, Performance, Dependency/Supply-Chain) engage and
-compose into that same single review — never a separate verdict, and
+Database/Migration, Performance, Deployment/Infrastructure, Engineering
+Design, plus dependency/supply-chain depth defined in the shared review
+scope) engage and compose into that same single review — never a separate verdict, and
 never triggered merely by file type or path. See
 [[Specialist-Depth-Review]].
 
@@ -119,46 +128,3 @@ review authority is valid, and how the final decision is produced — as a
 portable, self-contained fallback that needs no external review service.
 See [[AI-Code-Review-Landscape]] and
 [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md).
-
----
-
-## Wiki Page Map
-
-| Page | What it covers |
-|---|---|
-| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
-| [[Getting-Started]] | First steps to package and run either Skill. |
-| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
-| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
-| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
-| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
-| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
-| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
-| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
-| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
-| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
-| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
-| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
-| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
-| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
-| [[Feature-Dependency-Tree-Inspection]] | How a review can use your build tool's own Base and Head dependency tree as evidence, and why bad output is a gap, never a finding. |
-| [[Feature-Deployment-and-Infrastructure-Review]] | How a review goes deeper on deployment and infrastructure changes, what evidence it uses, and why it never guarantees deployment success. |
-| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
-| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
-| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
-| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
-| [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
-| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
-| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
-| [[Feature-Rendered-UI-Inspection]] | How a review can look at the actually rendered page for a UI change, what it may ask you, and what it never does. |
-| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
-| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
-| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
-| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
-| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
-| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
-| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
-| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
-| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project against other AI code-review products. |
-| [[FAQ]] | Short, practical answers to common questions. |

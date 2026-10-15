@@ -41,19 +41,26 @@ more than one group.
 
 ## Examples
 
-A few, for illustration; the full set is the manifests under
+A few, for illustration; the full set (19 manifests: authorization-github,
+conditional-passes, context-resolution, design-reference,
+external-contract-context, finding-placement-derivation, parallel-execution,
+publication-github, reasoning-checkpoint, remediation, rendered-inspection,
+repository-checkout, reviewer-assist, runtime-execution, scale,
+specialist-depth, stateful-review, structured-output,
+workspace-sibling-context) is the manifests under
 [`capabilities/`](https://github.com/amirbena/code-review-skill/tree/main/capabilities).
 
 | Capability | What it adds | Engages when |
 |---|---|---|
 | **Context resolution** | Turns a Jira/issue reference or requirements document into usable context; reconciles prior review evidence | a reference, requirements document, or prior evidence is supplied |
-| **Specialist depth** | Deeper security, performance, database/migration, or distributed-systems reasoning, composed into one review | base reasoning has already implicated that dimension and its own evidence shows depth is warranted |
+| **Specialist depth** | Deeper security, performance, database/migration, distributed-systems, deployment/infrastructure, or engineering-design reasoning (dependency/supply-chain depth is owned by `review-scope.md`), composed into one review | base reasoning has already implicated that dimension and its own evidence shows depth is warranted |
 | **Scale** | Bounded repository expansion and splitting of very large changes into reviewable units | a change's diff or a trigger such as a changed contract warrants following it further |
 | **Rendered inspection** | Looks at an actually rendered page when a change materially alters UI, as extra evidence | the UI-impact trigger holds and a render could add evidence |
 
-Some capabilities belong to one adapter only — for example the GitHub-specific
-ones for publication, authorization, repository checkout, and stateful
-re-review.
+Some capabilities belong to one adapter only: `publication-github`,
+`authorization-github`, `repository-checkout`, `reviewer-assist`, and
+`stateful-review` are GitHub-only, and `external-contract-context` is
+local-only.
 
 ## How a capability augments the engine
 
@@ -113,9 +120,14 @@ It is worth being precise about how a capability takes effect today.
   on-activation" as a declared contract that the policies implement, not as a
   dispatcher.
 
-The repository's capability-architecture documents are being reconciled with
-this current state; treat the repository's policies and manifests as the
-authority.
+Not built: a runtime routing projection generated from the manifests,
+per-adapter shared packaging (both packaged Skills still ship the whole
+`shared/` tree), and manifests for the names that some manifests list under
+`requires:` (for example `review-kernel`, `finding-contract`). The repository's
+capability-architecture documents describe the target decomposition as a
+research record, partly shipped; the policies and manifests are the
+authority. See "Current shipped state" in
+[`docs/capability-architecture/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/capability-architecture/README.md#current-shipped-state).
 
 ## Canonical references
 

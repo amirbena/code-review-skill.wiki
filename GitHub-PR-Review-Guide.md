@@ -12,25 +12,33 @@ An existing GitHub Pull Request's delta — by URL, or a PR number with
 unambiguous repository context. Someone else's PR, or the reviewer's own
 (self-review is allowed; see below).
 
-## Two delivery modes, same standard
+## Three publication modes, same standard
 
-- **Passive** — reads the PR, returns a report. No GitHub mutation.
-- **Active** — may publish inline findings, a final summary, and submit
-  `Approve` / `Request Changes`, subject to the authorization gate below.
+- **`PASSIVE`** (default) — reads the PR, returns a report. No GitHub
+  mutation.
+- **`SEMI`** — runs the full active decision path and reports exactly what
+  *would* be published (`WOULD PUBLISH`), but writes nothing to GitHub.
+- **`ACTIVE`** — publishes inline findings and a final summary as one batched
+  review and submits `Approve` / `Request Changes`, subject to the
+  authorization gate below.
 
-Both apply identical review standards; only delivery differs.
+All three apply identical review standards; only delivery differs. You choose
+a mode in plain language; there is no required flag, and an unclear request
+resolves to `PASSIVE`.
 
 ## Invoking it
 
 ```text
 review PR https://github.com/acme/app/pull/812
 just review PR #812 and tell me what you find        → report only
-review #812; block it if there are serious issues     → may Request Changes
-review #812 and approve it if it's clean              → Approve only if independently authorized
+review #812 and tell me what would happen, but        → SEMI: preview only
+don't touch GitHub
+review #812; approve if clean, request changes if     → ACTIVE: publishes, subject
+there are blocking findings                             to the guards below
 ```
 
-The phrasing sets *requested* behavior, not trusted authorization — see
-below.
+The phrasing selects the publication mode. Choosing `ACTIVE` does not bypass
+the guards below.
 
 ## Analysis vs. GitHub mutation authority
 
@@ -38,16 +46,18 @@ These are two separate things, and the split is a durable governance
 feature of this Skill:
 
 - The Skill **always** produces a full review and a mechanically derived
-  verdict.
+  verdict (`REVIEW CLEAN` / `CHANGES REQUIRED`).
 - Whether that verdict is *submitted* to GitHub as `APPROVE` /
-  `REQUEST_CHANGES` is a separate, authorized decision. The default is
-  non-mutating `recommendation-only`.
-- `APPROVE` is submitted only in `explicitly-authorized auto-action`
-  mode, under a trusted authorization signal independent of the
-  reviewing agent, scoped to the exact invocation/repo/PR/HEAD/action.
-  Natural-language requests ("approve if clean") are *requested*
-  behavior, never authorization. Ambiguity fails closed to
-  non-mutating.
+  `REQUEST_CHANGES` is a separate decision. The default is non-mutating
+  `PASSIVE`.
+- An explicit `ACTIVE` request is itself sufficient authorization: a clean
+  verdict is submitted as `APPROVE`, a blocking one as `REQUEST_CHANGES`, with
+  no second activation phrase. It is submitted only when the review is not a
+  self-review, the reviewer is genuinely independent of the PR's author
+  (authority separation, not just a different username), the GitHub identity
+  holds the needed permission, and the reviewed HEAD is still current.
+  Ambiguity fails closed to a non-mutating result, and a withheld event is
+  reported with its reason.
 
 Canonical:
 [`policies/review-action-authorization.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/policies/review-action-authorization.md).
@@ -117,9 +127,29 @@ the report's `Validation` section for whether it
 `trusted-host`, or `host` provenance if it ran — see
 [[Feature-Runtime-Validation-Evidence]].
 
+## Optional inputs
+
+- **Review context** — requirements, a ticket, an ADR, a plan, or acceptance
+  criteria; a Jira key that cannot be resolved stops as
+  `JIRA CONTEXT UNRESOLVED`. See [[Review-Context-and-Existing-Evidence]].
+- **Presentation options** — `include_fix_guidance` (default on),
+  `include_finding_details` (default off), and `human_review_output` (default
+  off; natural language such as "review it like a senior engineer"), which
+  renders the final summary concisely; its companion `human_inline_findings`
+  extends that voice to inline comments. Presentation only; findings,
+  severity, and the verdict are unchanged. `include_fix_prompt` is
+  local-review only.
+- **Machine-readable result** — on explicit request, a schema-versioned
+  result is returned to the caller (never published).
+- **Design reference / workspace root** — a design (typically Figma) or one
+  local directory the caller explicitly grants in the invocation, used as
+  read-only evidence. See [[Feature-Rendered-UI-Inspection]] and
+  [[Feature-Relationship-Aware-Context]].
+
 ## What it never does
 
-- Never merges, deletes branches, or edits implementation files.
+- Never merges, deletes branches, or edits implementation files. An
+  `Approve` is never merge authority.
 - Never runs the target repository's own tests, linters, build, or hooks
   as part of repository-backed checkout mode itself — see "Checking
   runtime-validation evidence" above for the separate, optional
@@ -146,46 +176,3 @@ is the normative entry point; the canonical policy index is
 This guide only summarizes them.
 
 **How it is built:** [[GitHub-PR-Review-Architecture]].
-
----
-
-## Wiki Page Map
-
-| Page | What it covers |
-|---|---|
-| [[Home]] | Wiki entry point: what the two Skills are and where to go next. |
-| [[Getting-Started]] | First steps to package and run either Skill. |
-| [[Choosing-a-Review-Skill]] | How to decide between `local-code-review` and `github-pr-review`. |
-| [[How-the-Review-Model-Works]] | Concept-level walkthrough of the review pipeline shared by both Skills. |
-| [[Architecture-Overview]] | Entry point to the architecture: the review, reliability, and distribution planes. |
-| [[Shared-Review-Engine]] | The common kernel both Skills use, and the chain from Review Target to Decision. |
-| [[Local-Code-Review-Architecture]] | How a local Git review flows and what is specific to local mode. |
-| [[GitHub-PR-Review-Architecture]] | How a PR review flows, reviewed-SHA binding, and the publication boundary. |
-| [[Capabilities]] | What capabilities are, how they extend the engine, and what is declarative vs. enforced. |
-| [[Reliability-and-Benchmarks]] | Deterministic tests versus the LLM benchmark, and where each sits. |
-| [[Specialist-Depth-Review]] | When and how a review goes deeper than its base pass. |
-| [[Local-Code-Review-Guide]] | Usage guide for reviewing local, not-yet-PR'd Git changes. |
-| [[GitHub-PR-Review-Guide]] | Usage guide for reviewing an existing GitHub Pull Request. |
-| [[Review-Context-and-Existing-Evidence]] | How optional requirements/context and prior review evidence are supplied. |
-| [[Feature-Pages]] | Index of per-feature capability pages and their shared template. |
-| [[Feature-Code-Hygiene-Review]] | How a review flags stale issue-tracker comments and unclear variable names as non-blocking observations, and what it deliberately leaves alone. |
-| [[Feature-Dependency-Tree-Inspection]] | How a review can use your build tool's own Base and Head dependency tree as evidence, and why bad output is a gap, never a finding. |
-| [[Feature-Deployment-and-Infrastructure-Review]] | How a review goes deeper on deployment and infrastructure changes, what evidence it uses, and why it never guarantees deployment success. |
-| [[Feature-Delta-Re-Review]] | How a re-review scopes itself to only what changed since the last pass. |
-| [[Feature-GitHub-Publication-and-Authorization]] | What a PR review publishes to GitHub and under what authority. |
-| [[Feature-GitHub-Merge-Enforcement]] | When a review's status can be made a required merge check, and why a review never does that on its own. |
-| [[Feature-Human-Style-Review-Output]] | The senior-engineer-voice prose summary output option. |
-| [[Feature-Human-Reasoning-Checkpoint]] | Why a review may end with questions for you even when it found no defect, and what they are not. |
-| [[Feature-Multi-Repository-Review-Target]] | Composing an explicit, caller-named list of local repositories into one combined Review Target. |
-| [[Feature-Relationship-Aware-Context]] | How a review follows a change to its callers, implementers, and tests, and discloses what it could not resolve. |
-| [[Feature-Rendered-UI-Inspection]] | How a review can look at the actually rendered page for a UI change, what it may ask you, and what it never does. |
-| [[Feature-Requirement-Coverage]] | How supplied requirements are checked and reported as covered or not. |
-| [[Feature-Review-Execution-Telemetry]] | What a review records about what it inspected, and why that is not benchmark ground truth. |
-| [[Feature-Runtime-Validation-Evidence]] | How a review can execute commands or reproductions as evidence. |
-| [[Severity-and-Decision-Model]] | The P0/P1/P2 severity levels and how the merge decision is derived. |
-| [[Packaging-and-Portability]] | How the Skills go from source repository to a standalone archive. |
-| [[Development-Workflow]] | Contributor guide for working on this repository itself. |
-| [[Benchmark-Testing]] | Orientation to this repository's own review-quality benchmark pipeline. |
-| [[Repository-Documentation-Map]] | Where each concern's canonical, authoritative source lives. |
-| [[AI-Code-Review-Landscape]] | Neutral snapshot comparing this project against other AI code-review products. |
-| [[FAQ]] | Short, practical answers to common questions. |
