@@ -11,6 +11,21 @@
 - [[Review-Context-and-Existing-Evidence]]
 - [[Severity-and-Decision-Model]]
 - [[Feature-Pages]] (all optional capabilities)
+  - [[Requirement coverage|Feature-Requirement-Coverage]]
+  - [[Runtime validation|Feature-Runtime-Validation-Evidence]]
+  - [[Relationship-aware context|Feature-Relationship-Aware-Context]]
+  - [[Dependency tree inspection|Feature-Dependency-Tree-Inspection]]
+  - [[Deployment and infrastructure|Feature-Deployment-and-Infrastructure-Review]]
+  - [[Engineering design review|Feature-Engineering-Design-Review]]
+  - [[Rendered UI inspection|Feature-Rendered-UI-Inspection]]
+  - [[Code hygiene|Feature-Code-Hygiene-Review]]
+  - [[Multi-repository target|Feature-Multi-Repository-Review-Target]]
+  - [[Delta re-review|Feature-Delta-Re-Review]]
+  - [[GitHub publication|Feature-GitHub-Publication-and-Authorization]]
+  - [[GitHub merge enforcement|Feature-GitHub-Merge-Enforcement]]
+  - [[Human-style output|Feature-Human-Style-Review-Output]]
+  - [[Reasoning checkpoint|Feature-Human-Reasoning-Checkpoint]]
+  - [[Review telemetry (design record)|Feature-Review-Execution-Telemetry]]
 
 **How reviews work**
 - [[How-the-Review-Model-Works]]
