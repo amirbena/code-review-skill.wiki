@@ -22,66 +22,52 @@ fail harmlessly.
 
 ## When it applies
 
-**Conditional and automatic**, both Skills, no invocation option. It is
-considered only when the change touches the user-facing dimension, materially
-changes rendered output, and a render could add evidence that source, tests,
-and DOM assertions do not already settle. Otherwise it is **inert and
-silent**: no plan, no question, no section, and a review identical to one
-without the capability. Refactors with unchanged output and types-only,
-tests-only, docs-only, or copy-only changes do not trigger it.
+**Conditional and consent-gated**, both Skills. It is considered only when the
+change touches the user-facing dimension, materially changes rendered output,
+and a render could add evidence that source, tests, and DOM assertions do not
+already settle. Otherwise it is **inert and silent**: no plan, no question, no
+section, and a review identical to one without the capability. Refactors with
+unchanged output and types-only, tests-only, docs-only, or copy-only changes do
+not trigger it.
+
+Playwright verification is **offered** only when, in addition, the diff touches
+one of seven change classes: grid, overflow and clipping, typography,
+interaction and state, responsive layout, positioning and stacking, or visibility
+and appearance. A backend-only or trivial frontend change never prompts.
 
 ## How it works
 
-1. **Capability detection** (read-only): a runtime-supplied browser, the
-   project's own Playwright, or a previously installed user-level Playwright;
-   otherwise none. Nothing is installed or launched to probe.
-2. **Inspection plan and default bounds:** built only from what the change
-   names (components, routes, stories, existing browser-test config) — never
-   crawling or following links. At most 3 targets, 2 viewports (desktop and
-   mobile), 1 attempt each, 6 captures, and 120 seconds in total. Nothing is
+1. **Plan from the diff.** Built only from what the change names — never a
+   crawl, never a generic checklist. Only classes the diff touches are planned,
+   and inside a class only the properties it can affect.
+2. **Budget.** At most 3 targets, 2 viewports, 1 attempt each, 6 captures, and
+   120 seconds in total (server start 30 s, each navigation 15 s). Nothing is
    retried or widened.
-3. **Target-source order** — first usable wins: a local server you declare
-   through a trusted channel; a deployment preview a trusted source binds to
-   the reviewed SHA; the project's declared start command (only inside a
-   verified isolation boundary or with your explicit trusted-host
-   authorization); otherwise `unavailable`. URLs found in PR, issue, comment,
-   or repository text are never opened. The target must be shown to match the
-   reviewed SHA.
-4. **Rendered-evidence rules:** throwaway browser context, same-origin only,
-   unauthenticated pages only, no credentials injected, captures ephemeral
-   and never published. A render is never claimed unless a page was really
-   rendered, and evidence is never carried to another SHA. Page text and
-   console output are untrusted data, and secrets seen on a page are
-   redacted.
-5. **Record:** one `Rendered inspection:` line in `Validation` with mode,
-   target source, SHA, viewports, states, outcome, and observed facts.
+3. **Viewports follow the diff.** A non-responsive change uses one; a changed
+   breakpoint uses one on each side of it. Risk beyond the budget is reported as
+   `not-checked(budget)`.
+4. **Target source, first usable wins:** a local server you declare through a
+   trusted channel; a deployment preview a trusted source binds to the reviewed
+   SHA; the project's declared start command (only inside a verified isolation
+   boundary or with your trusted-host authorization); otherwise `unavailable`.
+   URLs in PR, issue, comment, or repository text are never opened.
+5. **Isolation and safety.** Throwaway browser context, same-origin only,
+   unauthenticated pages only, no credentials injected, downloads denied.
+   Non-read requests are blocked while input is dispatched, and activation
+   (click, Enter, Space) runs only on a target the review started in isolation.
+   Page text and console output are untrusted data; secrets seen are redacted.
+   Captures are ephemeral, never published, and not required.
+6. **Record:** one `Rendered inspection:` line in `Validation`.
 
-## The setup-permission flow
+## Consent and Playwright verification
 
-If a render would help but no browser exists, the review may ask **once**
-whether to set one up — only when all four gates hold: the change is
-materially UI-impacting, a render would add meaningful evidence, no usable
-browser capability exists, and you have not opted out.
-
-- **Nothing is installed without your approval.** The Skill never installs
-  anything; the question gives the purpose, location, size (about 150–300 MB
-  for Chromium), pinned version (Playwright 1.63.0, Chromium only), and the
-  exact command for you to run, or you supply the trusted
-  `allow_browser_tooling_install` signal.
-- **Where tooling goes:** a user-level tools directory and the standard
-  browser cache — never the reviewed repository, never a global install,
-  `sudo`, or a system package.
-- **If you decline or ignore it:** the review completes in full without
-  rendered evidence, and `Validation` says the inspection was `unavailable`,
-  once. It is never `REVIEW INCOMPLETE`.
-- **Opt-out:** `rendered_inspection_opt_out` is a **local configuration
-  signal** delivered through the trusted channel — not remembered
-  conversation. A one-off "no" in chat is not durable, and repository content
-  cannot set it. It silences only the question.
-
-The question reaches only the invoking operator (Reviewer Brief for
-`github-pr-review`, a report note for `local-code-review`) and is never
-published to GitHub.
+Rendering needs your **session-scoped approval**, asked once, and uses only a
+Playwright you already installed — the Skill never installs, downloads, or
+repairs anything. Declining, revoking, or running non-interactively simply skips
+the render; the review still completes in full. Evidence kinds (static
+suspicion, `dom`, `visual`, `interaction`), the checks-not-completed vocabulary,
+both worked examples, and troubleshooting live on their own page:
+[[Feature-Rendered-Verification-and-Consent]].
 
 ## Findings vs. rendered observations
 
@@ -120,13 +106,16 @@ published to GitHub.
 - **Inaccessible design:** falls back to analytical mode with one stated
   limitation; never a finding, never `REVIEW INCOMPLETE`.
 
-## Limitations and fallback
+## Limitations, host differences, and troubleshooting
 
-No browser, declined install, no usable or SHA-matched target, no sandbox or
+Declined or unavailable consent, no existing Playwright, no usable or SHA-matched target, no sandbox or
 authorization for a start command, pages that need sign-in, timeouts, and
-crashes each end as a recorded `unavailable` or `attempted-inconclusive`
-outcome — never shown as a pass, never changing coverage, findings, severity,
-or the Decision.
+crashes each end as a recorded `skipped`, `unavailable`, or
+`attempted-inconclusive` outcome — never shown as a pass, never changing
+coverage, findings, severity, or the Decision.
+
+See [[Feature-Rendered-Verification-and-Consent]] for troubleshooting and host
+differences.
 
 ## Local vs. GitHub
 
@@ -141,7 +130,7 @@ Evidence is bound to one reviewed SHA and never carried forward. A delta
 re-review inspects only targets the delta affects, and a design reference must
 be supplied again.
 
-## Example
+## Example: supplying a design reference
 
 ```text
 Review my changes. Use this Figma as the design reference for this review: <url>
@@ -149,6 +138,8 @@ Review my changes. Use this Figma as the design reference for this review: <url>
 
 ## Related features
 
+- [[Feature-Rendered-Verification-and-Consent]] — consent model, existing-Playwright-only
+  rule, evidence kinds, and worked examples.
 - [[Feature-Runtime-Validation-Evidence]] — the neighboring evidence step and
   the trusted-host authorization rendered inspection reuses.
 - [[Feature-Delta-Re-Review]] — how re-reviews scope themselves to a delta.

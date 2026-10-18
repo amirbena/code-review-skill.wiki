@@ -18,6 +18,7 @@
   - [[Deployment and infrastructure|Feature-Deployment-and-Infrastructure-Review]]
   - [[Engineering design review|Feature-Engineering-Design-Review]]
   - [[Rendered UI inspection|Feature-Rendered-UI-Inspection]]
+  - [[Rendered verification and consent|Feature-Rendered-Verification-and-Consent]]
   - [[Code hygiene|Feature-Code-Hygiene-Review]]
   - [[Multi-repository target|Feature-Multi-Repository-Review-Target]]
   - [[Delta re-review|Feature-Delta-Re-Review]]
