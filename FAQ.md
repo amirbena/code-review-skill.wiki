@@ -93,6 +93,14 @@ No — never, no matter how many P2 findings exist or how strongly worded
 one is. Only P0/P1 findings block. See
 [[Severity-and-Decision-Model]].
 
+**The review found no P0/P1 but says `REVIEW INCOMPLETE`. Why?**
+`REVIEW CLEAN` needs complete coverage *and* no P0/P1; "no blocking
+findings" alone never implies it. Incomplete coverage (for example required
+policy material not loaded before the decision it governs, or a PR scope
+that could not be fully retrieved) overrides the outcome, and any findings
+already produced are still reported. See
+[[Review-Outcomes-and-Incomplete-Coverage]].
+
 **Is there a maximum number of re-review loops?**
 Neither Skill has a loop-count concept — that's an orchestration concern
 outside either Skill's package. `local-code-review` ships no

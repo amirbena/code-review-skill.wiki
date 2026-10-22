@@ -10,6 +10,7 @@
 - [[GitHub-PR-Review-Guide]]
 - [[Review-Context-and-Existing-Evidence]]
 - [[Severity-and-Decision-Model]]
+- [[Review-Outcomes-and-Incomplete-Coverage]]
 - [[Feature-Pages]] (all optional capabilities)
   - [[Requirement coverage|Feature-Requirement-Coverage]]
   - [[Runtime validation|Feature-Runtime-Validation-Evidence]]

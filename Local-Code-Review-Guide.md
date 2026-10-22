@@ -85,7 +85,7 @@ One structured report: a Result line, what changed, optional context
 sections, Findings (P0/P1/P2, omitted when empty), and a mechanically
 derived `REVIEW CLEAN` / `CHANGES REQUIRED` decision (or
 `REVIEW INCOMPLETE` when coverage could not be completed — an unfinished
-review never renders as clean). Machine detail
+review never renders as clean; see [[Review-Outcomes-and-Incomplete-Coverage]]). Machine detail
 (SHAs, per-category counts) sits in a trailing metadata block, never
 ahead of the human-facing review. Full shape:
 [`templates/local-review-report.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/templates/local-review-report.md).

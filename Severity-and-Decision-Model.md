@@ -71,7 +71,8 @@ coverage. When
 determines coverage was incomplete, the review's top-level rendered
 outcome is `REVIEW INCOMPLETE` instead — findings
 already gathered are still reported in full, but the outcome is never
-mistaken for a clean one.
+mistaken for a clean one. Every outcome, what triggers it, and what to do
+next: [[Review-Outcomes-and-Incomplete-Coverage]].
 
 ## One severity model, both Skills
 

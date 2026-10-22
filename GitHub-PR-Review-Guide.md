@@ -46,7 +46,9 @@ These are two separate things, and the split is a durable governance
 feature of this Skill:
 
 - The Skill **always** produces a full review and a mechanically derived
-  verdict (`REVIEW CLEAN` / `CHANGES REQUIRED`).
+  verdict (`REVIEW CLEAN` / `CHANGES REQUIRED`, or `REVIEW INCOMPLETE`
+  when coverage could not be completed — see
+  [[Review-Outcomes-and-Incomplete-Coverage]]).
 - Whether that verdict is *submitted* to GitHub as `APPROVE` /
   `REQUEST_CHANGES` is a separate decision. The default is non-mutating
   `PASSIVE`.
