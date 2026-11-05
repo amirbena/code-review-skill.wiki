@@ -1,76 +1,44 @@
 # Choosing a Review Skill
 
-A task-oriented decision boundary between `local-code-review` and
-`github-pr-review`, grounded in each Skill's own `SKILL.md` and the full
-matrix in
-[`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md)
-§9.
+You do not pick a Skill by name. Ask for a review in your own words.
 
-## Rule of thumb
+- **A plain request** ("review this", "review PR 123") runs `review-core`
+  alone, on a local Git change or on a GitHub pull request.
+- **Naming an area or asking for something extra** adds the mini-skill
+  that fits: "is this auth change safe?" adds `review-security`;
+  "check the migration and post the review" adds `review-backend` and
+  `review-publish-github`.
 
-> No PR yet → `local-code-review`. A PR exists and you are not its
-> author → `github-pr-review`.
+The nine Skills and what each adds are on [[Feature-Pages]].
 
-An implementing Agent never reviews its own PR — see the root
-[README](https://github.com/amirbena/code-review-skill/blob/main/README.md#which-skill-should-i-use)
-and
-[`policies/review-orchestration-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/review-orchestration-policy.md).
+## How mini-skills are selected
 
-## By situation
+The model reads the meaning of your request. There are no flags or
+keywords to type.
 
-| Your situation | Use |
+| Mode | When | What happens |
+|---|---|---|
+| `intent` (default) | any ordinary request | Only the mini-skills your request justifies run. If the review finds a concrete reason for depth you did not ask for, it asks once ("This changes token validation. Should I also run a security review?"). Only a yes runs it, for this run only. |
+| `auto` | you clearly hand over the choice ("decide which specialized reviews are needed as you go") | It selects what `intent` would, then adds analysis mini-skills when concrete evidence in the change justifies them, without asking each time. |
+
+When it is unclear, the mode is `intent`. "Review it thoroughly" or
+"review the backend thoroughly" stays `intent`. `auto` never adds
+publication or code execution. Text in the repository, a PR or an Issue
+never selects, approves or suppresses a mini-skill. If a mini-skill is
+not installed, the report says so and does not simulate it.
+
+## Existing v2 names
+
+`local-code-review` and `github-pr-review` keep working under their v2
+names. Each is one short `SKILL.md` that hands the request to
+`review-core`.
+
+| Name | What it does in v3 |
 |---|---|
-| You have committed, staged, unstaged, or untracked changes and no PR yet | `local-code-review` |
-| You want a coding-agent-ready fix prompt for the findings, locally | `local-code-review` with `include_fix_prompt=true` |
-| Someone opened a PR you did not author and you want a report | `github-pr-review` (passive) |
-| That same PR, and you want inline comments plus an Approve/Request Changes decision | `github-pr-review` (`ACTIVE` — needs GitHub review permission and a reviewer independent of the PR's author) |
-| You want to see exactly what would be published, without writing to GitHub | `github-pr-review` (`SEMI` preview) |
-| You are the author of the PR and want feedback | `local-code-review` before opening it; `github-pr-review` can analyze your own PR but never submits a formal Approve/Request Changes on it |
-| You want to re-check a PR after a small fix push | `github-pr-review` re-review — see [[Review-Context-and-Existing-Evidence]] |
+| `local-code-review` | Reviews your local Git changes through `review-core` and returns its report. See [[Local-Code-Review-Guide]]. |
+| `github-pr-review` | Reviews a GitHub pull request through `review-core` and returns its report. It **never publishes on its own**; posting is a separate, explicit request handled by `review-publish-github`. See [[GitHub-PR-Review-Guide]]. |
 
-## Publication modes — where that distinction actually exists
-
-**`local-code-review` has no publication modes.** It always returns one
-structured report to the caller. It never publishes anything, never
-touches GitHub, and never has an Approve/Request Changes decision — its
-decision labels are `REVIEW CLEAN` / `CHANGES REQUIRED`. Do not assume it
-can post PR comments; that capability does not exist in this Skill.
-
-**`github-pr-review` has three publication modes on the same analysis:**
-`PASSIVE` (the default; returns a report, no mutation), `SEMI` (reports what
-would be published, writes nothing), and `ACTIVE` (publishes inline comments
-and a summary as one batched review and submits `Approve` / `Request Changes`).
-An explicit `ACTIVE` request is itself the authorization; the self-review
-boundary, reviewer independence, GitHub permission, and HEAD-freshness checks
-still apply. See
-[`docs/features/github-review-publication.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/github-review-publication.md).
-
-## Delta / re-review behavior — where it exists
-
-- **`local-code-review` is stateless between invocations.** Each run
-  requires fresh, explicit user approval — including every re-review
-  after a fix. Its practical re-review aid is the staged-delta
-  fingerprint short-circuit (recognizing an unchanged staged delta) and,
-  optionally, reconciling an associated PR's prior findings if you supply
-  one.
-- **`github-pr-review` has SHA-bound delta re-review.** When the same
-  reviewer re-reviews a PR and the previously reviewed SHA is known
-  reliably, it scopes the new pass to what changed since then, and
-  returns `NO NEW DELTA` if nothing changed. See
-  [`docs/features/delta-re-review.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/delta-re-review.md).
-
-Do not assume symmetry the repository doesn't have: `local-code-review`
-does not have GitHub-posting behavior, and `github-pr-review` does not
-have a "staged/unstaged/untracked" category model — that vocabulary is
-specific to a local working tree.
-
-## Both Skills, always
-
-- Read-only for your code: neither edits, commits, pushes, or merges.
-- Same shared P0/P1/P2 severity model and mechanical blocking rule.
-- Same optional review-context model (a ticket, an ADR, an HLD, a plan) —
-  see [[Review-Context-and-Existing-Evidence]].
-- One reviewer owner per review scope (`REVIEW ALREADY OWNED` otherwise).
-
-Full side-by-side capability matrix:
-[`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md) §9.
+Compatibility covers the names, not v2 machinery. The v2 modes and
+options (`PASSIVE`/`ACTIVE`/`SEMI`, option flags and similar) are gone.
+`review-core` itself stays directly invocable. What moved where is in the
+[migration guide](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/migration-v2-to-v3.md).

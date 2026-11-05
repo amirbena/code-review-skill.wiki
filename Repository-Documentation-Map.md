@@ -1,106 +1,46 @@
 # Repository Documentation Map
 
-**This Wiki is explanatory and navigational material — never an
-authoritative runtime contract.** Every normative rule has exactly one
-canonical home in the repository itself. This page answers: *"I want to
-know or change X — where's the canonical source?"*
+**This Wiki is explanatory and navigational material, never an
+authoritative contract.** Every normative rule has one canonical home in
+the repository. This page answers: *"I want to know or change X — where is
+the canonical source?"*
 
 ## Ownership at a glance
 
 | Concern | Canonical home |
 |---|---|
-| Shared review behavior (scope, severity, evidence, context, ownership) used identically by both Skills | [`shared/policies/`](https://github.com/amirbena/code-review-skill/tree/main/shared/policies) |
-| Specialist-depth composition contract and the domain-specific deepening capabilities (Security, Distributed Systems, Database/Migration, Performance, Dependency/Supply-Chain) | [`shared/policies/specialist-depth.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/specialist-depth.md) and its sibling `*-deepening.md` policies; see [[Specialist-Depth-Review]] |
-| The canonical finding / review-summary output shape | [`shared/templates/`](https://github.com/amirbena/code-review-skill/tree/main/shared/templates) |
-| One Skill's own behavior (its identity, inputs, flow, boundaries) | that Skill's `SKILL.md` — [`local-code-review`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/SKILL.md), [`github-pr-review`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/SKILL.md) |
-| Semantics unique to one Skill (no cross-Skill analogue) | that Skill's own `policies/` — e.g. [`local-code-review/policies/repository-state.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/policies/repository-state.md), [`github-pr-review/policies/review-action-authorization.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/policies/review-action-authorization.md) |
-| Execution flow and phase ordering for one Skill (never a second copy of policy semantics) | that Skill's `runbooks/` — [`local-code-review/runbooks/local-review.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/local-code-review/runbooks/local-review.md), [`github-pr-review/runbooks/`](https://github.com/amirbena/code-review-skill/tree/main/skills/github-pr-review/runbooks) |
-| Output shapes / rendering contracts for one Skill's delivery surface | that Skill's `templates/` — e.g. [`github-pr-review/templates/inline-finding.md`](https://github.com/amirbena/code-review-skill/blob/main/skills/github-pr-review/templates/inline-finding.md) |
-| Repository-development rules (branching, commits, PRs, merges, docs style, Skill packaging) | [`AGENTS.md`](https://github.com/amirbena/code-review-skill/blob/main/AGENTS.md) + [`policies/`](https://github.com/amirbena/code-review-skill/tree/main/policies) |
-| Architecture — components, pipeline, module map | [`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md) |
-| Why these Skills exist / comparison with other reviewers | [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md) |
-| Usage guidance for an optional/advanced capability | [`docs/features/`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/README.md) |
-| Release process, CHANGELOG, SemVer | [`docs/RELEASE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/RELEASE.md), [`policies/release-changelog-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/release-changelog-policy.md) |
-| Contribution ownership / Issue classification | [`policies/contribution-ownership-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/contribution-ownership-policy.md), [`CONTRIBUTING.md`](https://github.com/amirbena/code-review-skill/blob/main/CONTRIBUTING.md) |
-| Relationship outcomes, Context gaps, and the optional `relationship-query` capability | [`shared/policies/repository-expansion.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/repository-expansion.md); design records in [`docs/repository-intelligence/`](https://github.com/amirbena/code-review-skill/tree/main/docs/repository-intelligence/README.md); see [[Feature-Relationship-Aware-Context]] |
-| Test suite structure | [`tests/README.md`](https://github.com/amirbena/code-review-skill/blob/main/tests/README.md) |
-| Repository-development design records not yet packaged (contextual-evidence model, finding-confidence model, finding-identity contracts, candidate-finding validation, benchmark) | [`docs/review-context/`](https://github.com/amirbena/code-review-skill/tree/main/docs/review-context), [`docs/finding-confidence/`](https://github.com/amirbena/code-review-skill/tree/main/docs/finding-confidence), [`docs/findings/`](https://github.com/amirbena/code-review-skill/tree/main/docs/findings), [`docs/candidate-finding-validation/`](https://github.com/amirbena/code-review-skill/tree/main/docs/candidate-finding-validation), [`benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/benchmark), [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/runtime_platform/benchmark), [`docs/review-telemetry/`](https://github.com/amirbena/code-review-skill/tree/main/docs/review-telemetry), [`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture) |
+| What a Skill does: identity, inputs, procedure, boundaries | that Skill's `SKILL.md` under [`skills/`](https://github.com/amirbena/code-review-skill/tree/release/v3/skills) |
+| Severity, evidence, the finding shape, the decision, `REVIEW INCOMPLETE` | [`skills/review-core/rules/findings.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/skills/review-core/rules/findings.md) |
+| Read-only posture, untrusted content, Git safety | [`skills/review-core/rules/safety.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/skills/review-core/rules/safety.md) |
+| Publishing rules | [`skills/review-publish-github/`](https://github.com/amirbena/code-review-skill/tree/release/v3/skills/review-publish-github) |
+| Code execution rules | [`skills/review-runtime-check/`](https://github.com/amirbena/code-review-skill/tree/release/v3/skills/review-runtime-check) |
+| Why v3 is shaped this way: Core/mini-skill boundaries, safety guarantees S1–S10, versioning, compatibility names | [v3 ADR](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/v3-architecture/adr-v3-review-core.md) |
+| Module map and rule ownership | [`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/ARCHITECTURE.md) |
+| Moving from v2; what was removed | [`docs/migration-v2-to-v3.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/migration-v2-to-v3.md) |
+| Short per-Skill pages | [`docs/features/`](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/features/README.md) |
+| Installing and updating, with verification evidence | [`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/distribution.md) |
+| Releases, CHANGELOG, versioning | [`docs/RELEASE.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/docs/RELEASE.md), [`policies/release-changelog-policy.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/policies/release-changelog-policy.md) |
+| Repository-development rules (branches, commits, PRs, docs style, packaging) | [`AGENTS.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/AGENTS.md) and [`policies/`](https://github.com/amirbena/code-review-skill/tree/release/v3/policies) |
+| Contribution ownership and claiming | [`CONTRIBUTING.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/CONTRIBUTING.md), [`policies/contribution-ownership-policy.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/policies/contribution-ownership-policy.md) |
+| Benchmark corpus, contracts and metrics | [`benchmark/`](https://github.com/amirbena/code-review-skill/tree/release/v3/benchmark), [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/tree/release/v3/runtime_platform/benchmark) |
+| Test suite structure | [`tests/README.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/tests/README.md) |
+| Reporting a vulnerability | [`SECURITY.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/SECURITY.md) |
 
-## Canonical vs. explanatory
+## Common questions
 
-Per `AGENTS.md`, "Instruction precedence": `AGENTS.md`, everything under
-`policies/` and `shared/policies/`, each `SKILL.md`, and each Skill's own
-`policies/`/`runbooks/`/`templates/` are **canonical** — they define
-behavior. `README.md` files and everything under `docs/` are
-**explanatory** — they describe and navigate, and never override a
-canonical source. **This Wiki sits one further layer out than even
-`docs/`**: it explains and links, and carries no normative authority of
-its own. If a Wiki page and a canonical repository file ever appear to
-disagree, the repository file is correct and the Wiki page has a bug —
-open an issue or fix the Wiki wording; never treat the disagreement as
-license to change the canonical file to match the Wiki.
-
-### What is under `docs/`
-
-Everything under `docs/` is explanatory under the precedence above, but it
-is not all the same kind of document. Each subtree's own `README.md` says
-which it is:
-
-- **Architecture map** — [`docs/ARCHITECTURE.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/ARCHITECTURE.md):
-  components, pipeline, and boundaries; a map, not a contract.
-- **Usage guides** — [`docs/features/`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/README.md)
-  and [`docs/distribution.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/distribution.md):
-  how to use or install something, each pointing at the policy that defines
-  it.
-- **Design records** — for example `docs/findings/`, `docs/review-context/`,
-  `docs/finding-confidence/`, `docs/candidate-finding-validation/`,
-  `docs/benchmark-measurement-architecture/`: the reasoning and contracts
-  behind a capability, often with a test-only reference model. They are not
-  packaged, and where a capability has shipped, the packaged policy named in
-  the record is what defines runtime behavior.
-- **Research and comparison** —
-  [`docs/CODE_REVIEW_COMPARISON.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/CODE_REVIEW_COMPARISON.md)
-  and research notes: background, not requirements.
-
-To change a contract a design record describes, follow
-[`policies/contribution-ownership-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/contribution-ownership-policy.md)
-(semantic and cross-Skill contracts are maintainer-led).
-
-## Common "where do I…" questions
-
-- **…change what counts as a P0 vs. P1?** →
-  [`shared/policies/severity.md`](https://github.com/amirbena/code-review-skill/blob/main/shared/policies/severity.md)
-  (maintainer-led — semantic contract).
-- **…add a new optional capability to one Skill?** → reusable semantics
-  go in `shared/policies/`; Skill-specific semantics go in that Skill's
-  own `policies/`; the runbook is updated only enough to wire it into
-  execution order. See
-  [`policies/skill-development-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/skill-development-policy.md),
-  "Runbook Design."
-- **…understand how a repository-development change should be
-  documented?** →
-  [`policies/documentation-policy.md`](https://github.com/amirbena/code-review-skill/blob/main/policies/documentation-policy.md).
-- **…find the exact packaging manifest?** →
-  [`scripts/packaging/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/main/scripts/packaging/package-manifest.json).
-- **…understand a benchmark fixture or metric?** →
-  [`benchmark/`](https://github.com/amirbena/code-review-skill/blob/main/benchmark/README.md)
-  (corpus) and
-  [`runtime_platform/benchmark/`](https://github.com/amirbena/code-review-skill/tree/main/runtime_platform/benchmark) (contracts and metrics).
-- **…understand what review telemetry records?** →
-  [[Feature-Review-Execution-Telemetry]].
-- **…understand the PR-time benchmark selection/gating pipeline or the
-  nightly drift loop?** → [[Benchmark-Testing]], which summarizes and links
-  [`docs/benchmark-measurement-architecture/`](https://github.com/amirbena/code-review-skill/tree/main/docs/benchmark-measurement-architecture).
-- **…find a per-feature at-a-glance Wiki page for an optional/advanced
-  capability?** → [[Feature-Pages]], which summarizes
-  [`docs/features/README.md`](https://github.com/amirbena/code-review-skill/blob/main/docs/features/README.md)
-  and states the same canonical/Wiki boundary as this page, applied to
-  the feature-page pattern specifically.
+- **Change what counts as P0 or P1?** `skills/review-core/rules/findings.md`
+  (maintainer-led: a semantic contract).
+- **Add behavior to a mini-skill?** Its own `SKILL.md` and files. A
+  mini-skill never redefines the Core's rules; see
+  [`policies/skill-development-policy.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/policies/skill-development-policy.md).
+- **Find the packaging manifest?**
+  [`scripts/packaging/package-manifest.json`](https://github.com/amirbena/code-review-skill/blob/release/v3/scripts/packaging/package-manifest.json).
+- **Understand a benchmark fixture or metric?** [[Benchmark-Testing]].
+- **Document a repository-development change?**
+  [`policies/documentation-policy.md`](https://github.com/amirbena/code-review-skill/blob/release/v3/policies/documentation-policy.md).
 
 ## What this Wiki is for
 
-Fast orientation, task-based navigation, and cross-linking of the
-repository's own canonical files — not a duplicate specification. Expect
-short explanations plus links; expect *not* to find long policy text
-copied here. If you find a page here that has drifted from what the
-linked file actually says, that's a Wiki bug.
+Orientation and cross-linking, not a second specification. Expect short
+explanations plus links. If a page here disagrees with the file it links
+to, that is a Wiki bug and the file wins. Start at [[Home]].
